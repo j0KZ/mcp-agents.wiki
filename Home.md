@@ -226,6 +226,6 @@ This project is licensed under the [MIT License](https://github.com/j0kz/mcp-age
 
 **[Get Started](Quick-Start)** | **[Browse Tools](Smart-Reviewer)** | **[View Examples](Examples)** | **[Get Help](Troubleshooting)**
 
-Made with ❤️ by the MCP community
+Made with ❤️ by j0KZ
 
 </div>
