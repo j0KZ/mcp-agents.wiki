@@ -1,5 +1,3 @@
-# Quick Start Guide
-
 Get up and running with MCP Agents in less than 5 minutes!
 
 ## 📋 Prerequisites
