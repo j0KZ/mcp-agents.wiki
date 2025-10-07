@@ -1,598 +1,427 @@
-Common issues and solutions for MCP Agents.
+# Troubleshooting Guide
 
-## 🔍 Quick Diagnostics
+Common issues and solutions for MCP Agent Toolkit.
 
-Run these checks first:
+## Installation Issues
 
-```bash
-# Verify Node.js version
-node --version  # Should be 18+
+### Tools Not Showing Up in Editor
 
-# Check npm global packages
-npm list -g --depth=0 | grep mcp
+**Symptoms:**
+- MCP tools not visible in editor
+- `@` command shows no tools
+- Claude/Cursor doesn't recognize MCPs
 
-# Test MCP directly
-npx @j0kz/smart-reviewer-mcp --help
+**Solutions:**
 
-# Check editor logs
-# Claude Code: View > Output > MCP
-# Cursor: View > Output > MCP Servers
-```
+1. **Restart your editor** (most common fix)
+   - Completely close and reopen your editor
+   - MCPs are loaded only on startup
 
-## 🚨 Common Issues
+2. **Verify configuration file**
+   ```bash
+   # Claude Code (Mac)
+   cat ~/Library/Application\ Support/Claude/claude_desktop_config.json
 
-### 1. MCP Not Found
+   # Claude Code (Windows)
+   type %APPDATA%\Claude\claude_desktop_config.json
 
-**Symptoms**:
-- "Command not found: smart-reviewer-mcp"
-- MCP doesn't appear in editor
-- Tools list is empty
+   # Cursor
+   cat ~/.cursor/mcp_config.json
 
-**Solutions**:
+   # Windsurf
+   cat ~/.windsurf/mcp_config.json
+   ```
 
-#### Solution A: Add npm bin to PATH
+3. **Check JSON syntax**
+   - Ensure valid JSON (no trailing commas, proper quotes)
+   - Use a JSON validator: https://jsonlint.com/
 
-```bash
-# Check npm prefix
-npm config get prefix
+4. **Reinstall with wizard**
+   ```bash
+   npx @j0kz/mcp-agents@latest
+   ```
 
-# Add to PATH (Linux/Mac)
-echo 'export PATH="$PATH:$(npm config get prefix)/bin"' >> ~/.bashrc
-source ~/.bashrc
+### Permission Errors During Installation
 
-# Add to PATH (Windows PowerShell)
-$env:Path += ";$(npm config get prefix)"
-```
+**Symptoms:**
+- `EACCES` or `EPERM` errors
+- Cannot write to config file
+- npm permission issues
 
-#### Solution B: Use npx (No PATH needed)
+**Solutions:**
+
+1. **Clear npm cache**
+   ```bash
+   npm cache clean --force
+   ```
+
+2. **Run with proper permissions (Mac/Linux)**
+   ```bash
+   sudo npx @j0kz/mcp-agents@latest
+   ```
+
+3. **Fix npm permissions (Mac/Linux)**
+   ```bash
+   sudo chown -R $(whoami) ~/.npm
+   sudo chown -R $(whoami) /usr/local/lib/node_modules
+   ```
+
+4. **Use nvm instead of global npm**
+   ```bash
+   # Install nvm
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+
+   # Use nvm
+   nvm install node
+   nvm use node
+   ```
+
+### Config File Malformed
+
+**Symptoms:**
+- Editor shows JSON parse error
+- Tools partially working
+- Config not loading
+
+**Solutions:**
+
+1. **Automatic fix with wizard**
+   ```bash
+   npx @j0kz/mcp-agents@latest
+   ```
+   The installer automatically fixes malformed JSON.
+
+2. **Manual fix**
+   - Backup current config: `cp config.json config.json.backup`
+   - Validate JSON at https://jsonlint.com/
+   - Fix syntax errors (commas, quotes, brackets)
+   - Restore from backup if needed
+
+3. **Reset to default**
+   ```bash
+   # Backup existing config
+   mv ~/.config/claude/claude_desktop_config.json ~/.config/claude/claude_desktop_config.json.backup
+
+   # Reinstall
+   npx @j0kz/mcp-agents@latest
+   ```
+
+## Configuration Problems
+
+### Individual Tool Not Working
+
+**Symptoms:**
+- One tool missing while others work
+- Specific MCP shows errors
+- Tool appears but doesn't execute
+
+**Solutions:**
+
+1. **Verify tool in config**
+   ```json
+   {
+     "mcpServers": {
+       "smart-reviewer": {
+         "command": "npx",
+         "args": ["@j0kz/smart-reviewer-mcp"]
+       }
+     }
+   }
+   ```
+
+2. **Test tool individually**
+   ```bash
+   npx @j0kz/smart-reviewer-mcp
+   ```
+
+3. **Reinstall specific tool**
+   ```bash
+   npm install -g @j0kz/smart-reviewer-mcp
+   ```
+
+4. **Check Node.js version**
+   ```bash
+   node --version  # Should be v18 or higher
+   ```
+
+### Multiple Editors Conflicting
+
+**Symptoms:**
+- Works in one editor but not another
+- Config changes affect wrong editor
+- Tools disappear after switching editors
+
+**Solutions:**
+
+1. **Use editor-specific installation**
+   ```bash
+   npx @j0kz/mcp-agents@latest cursor    # For Cursor
+   npx @j0kz/mcp-agents@latest windsurf  # For Windsurf
+   ```
+
+2. **Verify correct config file**
+   - Claude Code: `~/Library/Application Support/Claude/`
+   - Cursor: `~/.cursor/`
+   - Windsurf: `~/.windsurf/`
+
+3. **Check environment variables**
+   ```bash
+   # Ensure no conflicting MCP configs
+   env | grep MCP
+   ```
+
+## Common Errors
+
+### "MCP Server Not Responding"
+
+**Cause:** Tool crashed or timed out
+
+**Solutions:**
+
+1. **Increase timeout** (if supported by editor)
+2. **Reduce workload**
+   - Scan fewer files
+   - Lower coverage targets
+   - Skip non-critical checks
+3. **Check tool logs**
+   ```bash
+   # Claude Code logs (Mac)
+   cat ~/Library/Logs/Claude/mcp-*.log
+   ```
+
+### "Tool Not Found"
+
+**Cause:** MCP not installed or PATH issue
+
+**Solutions:**
+
+1. **Verify installation**
+   ```bash
+   which npx
+   npm list -g @j0kz/smart-reviewer-mcp
+   ```
+
+2. **Reinstall tools**
+   ```bash
+   npm install -g @j0kz/smart-reviewer-mcp
+   npm install -g @j0kz/test-generator-mcp
+   # ... etc
+   ```
+
+3. **Check PATH**
+   ```bash
+   echo $PATH
+   # Should include npm global bin directory
+   ```
+
+### "Invalid Configuration"
+
+**Cause:** Config schema mismatch
+
+**Solutions:**
+
+1. **Use latest config format**
+   ```json
+   {
+     "mcpServers": {
+       "tool-name": {
+         "command": "npx",
+         "args": ["@j0kz/tool-name-mcp"]
+       }
+     }
+   }
+   ```
+
+2. **Remove deprecated fields**
+   - Old format: `"stdio": "inherit"`
+   - New format: Just `command` and `args`
+
+3. **Validate against schema**
+   Check official MCP documentation for your editor
+
+## Performance Issues
+
+### Slow Tool Execution
+
+**Symptoms:**
+- Tools take minutes to complete
+- Editor becomes unresponsive
+- Timeouts occur frequently
+
+**Solutions:**
+
+1. **Reduce scope**
+   ```
+   # Instead of entire project
+   "Scan just the src/ directory"
+
+   # Instead of all files
+   "Review only changed files"
+   ```
+
+2. **Exclude large directories**
+   ```typescript
+   {
+     "excludePatterns": ["node_modules", "dist", "build", ".git"]
+   }
+   ```
+
+3. **Increase maxFileSize limit**
+   ```typescript
+   {
+     "maxFileSize": 2097152  // 2MB instead of 1MB
+   }
+   ```
+
+4. **Use batch operations**
+   ```
+   # Instead of 10 individual reviews
+   "Batch review these 10 files"
+   ```
+
+### High Memory Usage
+
+**Symptoms:**
+- Editor crashes
+- System slows down
+- Out of memory errors
+
+**Solutions:**
+
+1. **Limit concurrent operations**
+   - Process files in smaller batches
+   - Don't run multiple heavy tools simultaneously
+
+2. **Clear cache**
+   ```bash
+   # Clear MCP cache
+   rm -rf ~/.cache/mcp-agents/
+
+   # Clear npm cache
+   npm cache clean --force
+   ```
+
+3. **Restart editor periodically**
+   - Close and reopen after large operations
+
+## Editor-Specific Issues
+
+### Claude Code Issues
+
+**Problem:** Tools not appearing after installation
+
+**Solution:**
+1. Check config location: `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac)
+2. Restart Claude Code completely
+3. Check logs: `~/Library/Logs/Claude/`
+
+**Problem:** "Command not found: npx"
+
+**Solution:**
+1. Ensure Node.js is installed: `node --version`
+2. Add npm to PATH: `export PATH="$PATH:$(npm bin -g)"`
+3. Use full path in config: `"command": "/usr/local/bin/npx"`
+
+### Cursor Issues
+
+**Problem:** MCP config not loading
+
+**Solution:**
+1. Verify file location: `~/.cursor/mcp_config.json`
+2. Check Cursor settings: Cursor Settings → MCP → Edit Configuration
+3. Ensure Cursor is updated to latest version
+
+**Problem:** Tools work intermittently
+
+**Solution:**
+1. Disable and re-enable MCP in Cursor settings
+2. Clear Cursor cache: Cursor → Help → Clear Cache
+3. Reinstall Cursor extensions
+
+### Windsurf Issues
+
+**Problem:** Config changes not taking effect
+
+**Solution:**
+1. Verify file location: `~/.windsurf/mcp_config.json`
+2. Restart Windsurf completely (not just reload window)
+3. Check Windsurf version supports MCP
+
+**Problem:** Permission errors
+
+**Solution:**
+1. Check file permissions: `ls -la ~/.windsurf/`
+2. Fix permissions: `chmod 644 ~/.windsurf/mcp_config.json`
+3. Reinstall with proper permissions
+
+## Advanced Troubleshooting
+
+### Enable Debug Logging
 
 ```json
 {
   "mcpServers": {
     "smart-reviewer": {
       "command": "npx",
-      "args": ["-y", "@j0kz/smart-reviewer-mcp"]
+      "args": ["@j0kz/smart-reviewer-mcp"],
+      "env": {
+        "DEBUG": "mcp:*"
+      }
     }
   }
 }
-```
-
-#### Solution C: Use absolute path
-
-```bash
-# Find package location
-npm list -g @j0kz/smart-reviewer-mcp
-
-# Use full path in config
-{
-  "mcpServers": {
-    "smart-reviewer": {
-      "command": "/usr/local/lib/node_modules/@j0kz/smart-reviewer-mcp/dist/mcp-server.js"
-    }
-  }
-}
-```
-
-### 2. Permission Errors
-
-**Symptoms**:
-- "EACCES: permission denied"
-- "Cannot create directory"
-- Installation fails
-
-**Solutions**:
-
-#### For Linux/Mac:
-
-```bash
-# Fix npm permissions
-sudo chown -R $(whoami) $(npm config get prefix)/{lib/node_modules,bin,share}
-
-# Or change npm prefix (recommended)
-mkdir ~/.npm-global
-npm config set prefix '~/.npm-global'
-echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
-
-# Reinstall packages
-npm install -g @j0kz/smart-reviewer-mcp
-```
-
-#### For Windows:
-
-```powershell
-# Run as Administrator
-npm install -g @j0kz/smart-reviewer-mcp
-
-# Or use npx (no permissions needed)
-npx @j0kz/smart-reviewer-mcp
-```
-
-### 3. Configuration Errors
-
-**Symptoms**:
-- "Invalid JSON in config"
-- MCP fails to start
-- Editor shows config error
-
-**Solutions**:
-
-#### Validate JSON syntax:
-
-```bash
-# Use JSON validator
-cat ~/.config/claude-code/mcp_settings.json | jq .
-
-# Common errors:
-# ❌ Trailing commas
-# ❌ Missing quotes
-# ❌ Wrong brackets
-```
-
-#### Correct format:
-
-```json
-{
-  "mcpServers": {
-    "smart-reviewer": {
-      "command": "smart-reviewer-mcp",
-      "args": []
-    }
-  }
-}
-```
-
-### 4. Slow Performance
-
-**Symptoms**:
-- MCP takes minutes to respond
-- Editor becomes unresponsive
-- High CPU/memory usage
-
-**Solutions**:
-
-#### Solution A: Enable caching
-
-```typescript
-// In your MCP usage
-const analyzer = new CodeAnalyzer(); // Uses caching automatically
-const result = await analyzer.analyzeFile(path); // 90%+ faster on repeat
-```
-
-#### Solution B: Limit scope
-
-```
-❌ "Review all files in this project" (slow)
-✅ "Review src/index.ts" (fast)
-
-❌ "Analyze entire codebase" (slow)
-✅ "Analyze src/api/" (fast)
-```
-
-#### Solution C: Increase Node memory
-
-```json
-{
-  "mcpServers": {
-    "smart-reviewer": {
-      "command": "node",
-      "args": [
-        "--max-old-space-size=4096",
-        "$(which smart-reviewer-mcp)"
-      ]
-    }
-  }
-}
-```
-
-#### Solution D: Exclude large directories
-
-```json
-{
-  "config": {
-    "excludePatterns": [
-      "node_modules/**",
-      "dist/**",
-      "build/**",
-      "coverage/**",
-      "*.min.js"
-    ]
-  }
-}
-```
-
-### 5. Module Not Found
-
-**Symptoms**:
-- "Cannot find module '@mcp-tools/shared'"
-- "Module not found: fast-glob"
-- Import errors
-
-**Solutions**:
-
-#### Solution A: Reinstall dependencies
-
-```bash
-# Global package
-npm uninstall -g @j0kz/smart-reviewer-mcp
-npm install -g @j0kz/smart-reviewer-mcp
-
-# Project package
-rm -rf node_modules package-lock.json
-npm install
-```
-
-#### Solution B: Clear npm cache
-
-```bash
-npm cache clean --force
-npm install -g @j0kz/smart-reviewer-mcp
-```
-
-#### Solution C: Check Node.js version
-
-```bash
-node --version  # Must be 18+
-npm --version   # Must be 8+
-```
-
-### 6. TypeScript Errors
-
-**Symptoms**:
-- "Cannot find type definitions"
-- "Property X does not exist"
-- Compilation errors
-
-**Solutions**:
-
-```bash
-# Install type definitions
-npm install --save-dev @types/node
-
-# Rebuild TypeScript
-npm run build
-
-# Check tsconfig.json
-{
-  "compilerOptions": {
-    "moduleResolution": "node",
-    "esModuleInterop": true,
-    "skipLibCheck": true
-  }
-}
-```
-
-### 7. Workspace Issues
-
-**Symptoms**:
-- "Unsupported URL Type 'workspace:'"
-- Monorepo errors
-- Dependency resolution fails
-
-**Solutions**:
-
-#### For npm workspaces:
-
-```json
-// packages/smart-reviewer/package.json
-{
-  "dependencies": {
-    "@mcp-tools/shared": "file:../shared"  // Not "workspace:*"
-  }
-}
-```
-
-#### Install from root:
-
-```bash
-# From monorepo root
-npm install
-
-# Build all packages
-npm run build --workspaces
-```
-
-### 8. File Path Issues
-
-**Symptoms**:
-- "File not found"
-- "ENOENT" errors
-- Wrong path resolution
-
-**Solutions**:
-
-#### Use absolute paths:
-
-```typescript
-import path from 'path';
-
-const absolutePath = path.resolve('./src/index.ts');
-await reviewer.review(absolutePath);
-```
-
-#### Handle Windows paths:
-
-```typescript
-import { normalizePath } from '@mcp-tools/shared';
-
-const normalized = normalizePath('C:\\Users\\file.ts');
-// Returns: 'C:/Users/file.ts'
-```
-
-### 9. Cache Issues
-
-**Symptoms**:
-- Stale results
-- Changes not detected
-- Wrong analysis output
-
-**Solutions**:
-
-#### Clear cache:
-
-```typescript
-// In code
-analyzer.clearCache();
-
-// Manually
-rm -rf ~/.cache/mcp-agents
-```
-
-#### Force fresh analysis:
-
-```typescript
-// Disable cache for specific operation
-const result = await fsManager.readFile(path, false); // useCache = false
-```
-
-#### Check cache stats:
-
-```typescript
-const stats = analyzer.getCacheStats();
-console.log(`Hit rate: ${stats.analysisCache.hitRate}%`);
-
-// Low hit rate? Cache might be too small
-const analyzer = new CodeAnalyzer();
-analyzer.cache = new AnalysisCache(1000, 3600000); // Larger cache
-```
-
-### 10. Integration Errors
-
-**Symptoms**:
-- Pipeline hangs
-- Steps don't execute
-- Results not passed between tools
-
-**Solutions**:
-
-#### Add logging:
-
-```typescript
-const pipeline = new MCPPipeline();
-
-pipeline.addStep({
-  name: 'step1',
-  execute: async (input) => {
-    console.log('Step 1 input:', input);
-    const result = await doWork();
-    console.log('Step 1 output:', result);
-    return result;
-  }
-});
-```
-
-#### Add timeouts:
-
-```typescript
-pipeline.addStep({
-  name: 'step1',
-  timeout: 30000, // 30 seconds
-  execute: async () => { /* ... */ }
-});
-```
-
-#### Check dependencies:
-
-```typescript
-// Verify dependency exists
-pipeline.addStep({
-  name: 'step2',
-  dependsOn: ['step1'], // Must match step name exactly
-  execute: async (input) => {
-    if (!input[0]) {
-      throw new Error('No results from step1');
-    }
-    return process(input[0]);
-  }
-});
-```
-
-## 🔧 Debug Mode
-
-### Enable Verbose Logging
-
-```bash
-# Set environment variable
-export DEBUG=mcp:*
-
-# Run with debug
-DEBUG=mcp:* npx @j0kz/smart-reviewer-mcp
-```
-
-### Check MCP Logs
-
-```bash
-# Claude Code logs
-tail -f ~/Library/Logs/Claude\ Code/mcp.log
-
-# Cursor logs
-tail -f ~/Library/Application\ Support/Cursor/logs/mcp.log
 ```
 
 ### Test MCP Directly
 
 ```bash
-# Test without editor
-node dist/mcp-server.js <<EOF
-{
-  "jsonrpc": "2.0",
-  "method": "tools/list",
-  "id": 1
-}
-EOF
+# Test tool execution
+npx @j0kz/smart-reviewer-mcp
+
+# Test with specific input
+echo '{"method":"review_file","params":{"filePath":"test.js"}}' | npx @j0kz/smart-reviewer-mcp
 ```
 
-## 📊 Performance Profiling
-
-### Measure Execution Time
-
-```typescript
-import { measure } from '@mcp-tools/shared';
-
-const { result, duration } = await measure(
-  async () => analyzer.analyze(path),
-  'analyze-operation'
-);
-
-console.log(`Analysis took ${duration}ms`);
-```
-
-### Monitor Memory Usage
-
-```typescript
-const monitor = new PerformanceMonitor();
-monitor.start();
-
-await heavyOperation();
-
-const metrics = monitor.stop();
-console.log(`Memory used: ${metrics.memoryUsed}MB`);
-```
-
-### Profile with Node.js
+### Check MCP Protocol Version
 
 ```bash
-# CPU profiling
-node --prof dist/mcp-server.js
-
-# Process prof file
-node --prof-process isolate-*.log > profile.txt
-
-# Memory profiling
-node --inspect dist/mcp-server.js
-# Then open chrome://inspect
+# Verify MCP SDK version
+npm list @modelcontextprotocol/sdk
 ```
 
-## 🆘 Getting Help
-
-### Before Opening an Issue
-
-1. **Check this guide** - Solution might be here
-2. **Search existing issues** - Someone might have faced this
-3. **Gather information**:
-   ```bash
-   node --version
-   npm --version
-   npm list -g @j0kz/smart-reviewer-mcp
-   cat mcp_config.json
-   ```
-
-### Opening an Issue
-
-Include:
-- **Environment**: OS, Node version, editor
-- **Configuration**: MCP config (sanitized)
-- **Error message**: Full error text
-- **Steps to reproduce**: Minimal reproduction
-- **Expected behavior**: What should happen
-- **Actual behavior**: What actually happens
-
-### Issue Template
-
-```markdown
-**Environment**:
-- OS: macOS 13.0
-- Node: v20.0.0
-- Editor: Claude Code 1.0
-- MCP: @j0kz/smart-reviewer-mcp@1.0.8
-
-**Configuration**:
-{
-  "mcpServers": {
-    "smart-reviewer": {
-      "command": "npx",
-      "args": ["-y", "@j0kz/smart-reviewer-mcp"]
-    }
-  }
-}
-
-**Error**:
-Error: Cannot find module '@mcp-tools/shared'
-
-**Steps to Reproduce**:
-1. Install smart-reviewer globally
-2. Configure in Claude Code
-3. Run "Review src/index.ts"
-
-**Expected**: Should review file
-**Actual**: Module not found error
-```
-
-## 📚 Additional Resources
-
-- [GitHub Issues](https://github.com/j0kz/mcp-agents/issues) - Search/report issues
-- [GitHub Discussions](https://github.com/j0kz/mcp-agents/discussions) - Ask questions
-- [Common Issues](Common-Issues) - FAQ
-- [Performance Tips](Performance-Tips) - Optimization guide
-
-## 🔍 Diagnostic Scripts
-
-### Check MCP Installation
+### Validate JSON-RPC Communication
 
 ```bash
-#!/bin/bash
-# check-mcp.sh
-
-echo "Node.js: $(node --version)"
-echo "npm: $(npm --version)"
-echo ""
-echo "Global MCP packages:"
-npm list -g | grep mcp
-echo ""
-echo "npm prefix: $(npm config get prefix)"
-echo "PATH includes npm bin: "
-echo $PATH | grep -o "$(npm config get prefix)/bin" && echo "✓ Yes" || echo "✗ No"
+# Monitor MCP communication
+tail -f ~/Library/Logs/Claude/mcp-*.log
 ```
 
-### Test MCP Server
+## Getting Help
 
-```bash
-#!/bin/bash
-# test-mcp.sh
+If issues persist:
 
-MCP_NAME=$1
+1. **Check GitHub Issues**
+   https://github.com/j0KZ/mcp-agents/issues
 
-if [ -z "$MCP_NAME" ]; then
-  echo "Usage: ./test-mcp.sh <mcp-name>"
-  exit 1
-fi
+2. **Open New Issue**
+   Include:
+   - Operating system and version
+   - Editor and version
+   - Node.js version (`node --version`)
+   - Config file contents (remove sensitive data)
+   - Error messages or logs
+   - Steps to reproduce
 
-echo "Testing $MCP_NAME..."
-echo ""
+3. **Join Discussions**
+   https://github.com/j0KZ/mcp-agents/discussions
 
-# Test command exists
-which $MCP_NAME-mcp && echo "✓ Command found" || echo "✗ Command not found"
+## Related Resources
 
-# Test with npx
-npx -y @j0kz/$MCP_NAME-mcp --help && echo "✓ npx works" || echo "✗ npx failed"
-
-# Test JSON-RPC
-echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-  npx -y @j0kz/$MCP_NAME-mcp && \
-  echo "✓ JSON-RPC works" || \
-  echo "✗ JSON-RPC failed"
-```
+- [Quick Start Guide](Quick-Start)
+- [Installation Guide](Installation)
+- [Full Documentation](Home)
+- [GitHub Issues](https://github.com/j0KZ/mcp-agents/issues)
 
 ---
 
-**[← Back to Home](Home)** | **[Common Issues →](Common-Issues)**
+**Still stuck?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) with detailed information about your problem.

@@ -1,513 +1,559 @@
-# Architecture Analyzer MCP
+# Architecture Analyzer
 
-Detect circular dependencies, layer violations, and generate dependency graphs for your projects.
+Detect circular dependencies, layer violations, and generate dependency graphs.
 
-## 📦 Installation
+[![npm version](https://img.shields.io/npm/v/@j0kz/architecture-analyzer-mcp)](https://www.npmjs.com/package/@j0kz/architecture-analyzer-mcp)
+[![Version](https://img.shields.io/badge/version-1.0.35-blue.svg)](https://github.com/j0KZ/mcp-agents/blob/main/CHANGELOG.md)
+
+## Overview
+
+Architecture Analyzer is a comprehensive tool for analyzing project architecture, detecting circular dependencies, identifying layer violations, and generating visual dependency graphs using Mermaid diagrams. It helps maintain clean architecture and prevent technical debt.
+
+## Key Features
+
+- **Circular Dependency Detection** - Find and break dependency cycles
+- **Layer Violation Analysis** - Enforce clean architecture rules
+- **Visual Dependency Graphs** - Mermaid diagrams of your code structure
+- **Module Analysis** - Detailed module information and metrics
+- **Refactoring Suggestions** - Actionable improvement recommendations
+- **Performance Monitoring** - Track architecture complexity over time
+
+## Installation
+
+### Quick Install (All Tools)
 
 ```bash
-npm install -g @j0kz/architecture-analyzer-mcp
+npx @j0kz/mcp-agents@latest
 ```
 
-Or use with npx:
+### Install Only Architecture Analyzer
+
+**Claude Code:**
 ```bash
-npx @j0kz/architecture-analyzer-mcp
+claude mcp add architecture-analyzer "npx @j0kz/architecture-analyzer-mcp" --scope user
 ```
 
-## 🎯 Features
-
-✅ **Dependency Analysis**
-- Detect circular dependencies
-- Identify unused modules
-- Map import/export relationships
-- Generate dependency graphs
-
-✅ **Architecture Validation**
-- Layer violation detection
-- Enforce architectural rules
-- Validate module boundaries
-- Check dependency direction
-
-✅ **Metrics & Reporting**
-- Module complexity scoring
-- Coupling and cohesion metrics
-- Modularity index calculation
-- Visual dependency graphs (Mermaid)
-
-✅ **Project Health**
-- Overall architecture score
-- Problematic module identification
-- Refactoring recommendations
-- Trend analysis over time
-
-## 🚀 Usage
-
-### Basic Analysis
-
-Ask your AI editor:
-```
-Analyze the architecture of this project
-```
-
-### Specific Analyses
-
-```
-Find circular dependencies in src/
-Generate a dependency graph for the auth module
-Check for layer violations
-Identify highly coupled modules
-```
-
-## 🔧 Available Tools
-
-### 1. `analyze_architecture`
-
-Comprehensive project architecture analysis.
-
-**Parameters**:
-- `projectPath` (string, required): Path to project root
-- `config` (object, optional):
-  - `detectCircular`: boolean (default: `true`)
-  - `generateGraph`: boolean (default: `false`)
-  - `layerRules`: object (optional) - Define layer dependencies
-  - `excludePatterns`: string[] (default: `['node_modules/**', 'dist/**']`)
-  - `maxDepth`: number (default: `10`)
-
-**Example**:
+**Cursor/Windsurf:** Add to `mcp_config.json`:
 ```json
 {
-  "projectPath": "./src",
+  "mcpServers": {
+    "architecture-analyzer": {
+      "command": "npx",
+      "args": ["@j0kz/architecture-analyzer-mcp"]
+    }
+  }
+}
+```
+
+## Usage Examples
+
+### Analyze Project Architecture
+
+```
+You: "Analyze project architecture"
+AI: *Scans codebase* Found: 2 circular dependencies (auth ↔ user),
+    3 layer violations (UI calls Database directly)...
+```
+
+### Generate Dependency Graph
+
+```
+You: "Generate dependency graph for src/services"
+AI: *Creates Mermaid diagram* [Shows visual graph] AuthService → UserService
+    → Database, PaymentService → External API...
+```
+
+### Find Circular Dependencies
+
+```
+You: "Find all circular dependencies in the project"
+AI: Found 2 circular dependency cycles:
+    1. auth.ts ↔ user.ts ↔ permissions.ts
+    2. database.ts ↔ models.ts
+```
+
+### Check Layer Violations
+
+```
+You: "Check for architecture layer violations"
+AI: 3 violations found:
+    - UI component directly imports from Database layer
+    - Controller skips Service layer
+    - Repository depends on Presentation layer
+```
+
+## API Reference
+
+### Tool: `analyze_architecture`
+
+Analyze project architecture, detect circular dependencies, layer violations, and generate dependency graphs.
+
+**Parameters:**
+- `projectPath` (required): Path to the project root directory
+- `config` (optional): Analysis configuration
+  - `detectCircular`: Detect circular dependencies (default: `true`)
+  - `generateGraph`: Generate Mermaid dependency graph (default: `true`)
+  - `layerRules`: Layer dependency rules (e.g., `{"presentation": ["business"], "business": ["data"]}`)
+  - `excludePatterns`: Patterns to exclude from analysis (e.g., `["node_modules", "dist"]`)
+  - `maxDepth`: Maximum depth for directory traversal (default: `10`)
+
+**Example:**
+```typescript
+{
+  "projectPath": "/path/to/project",
   "config": {
     "detectCircular": true,
     "generateGraph": true,
-    "excludePatterns": ["node_modules/**", "*.test.ts"]
-  }
-}
-```
-
-**Response**:
-```json
-{
-  "summary": {
-    "totalModules": 47,
-    "circularDependencies": 3,
-    "layerViolations": 2,
-    "overallScore": 72
-  },
-  "circularDependencies": [
-    {
-      "cycle": ["src/auth/login.ts", "src/auth/validate.ts", "src/auth/login.ts"],
-      "severity": "high"
-    }
-  ],
-  "metrics": {
-    "modularity": 78,
-    "coupling": 0.34,
-    "cohesion": 0.72
-  },
-  "problematicModules": [
-    {
-      "path": "src/utils/helpers.ts",
-      "issues": ["High coupling (25 dependencies)", "God object pattern"],
-      "score": 35
-    }
-  ]
-}
-```
-
-### 2. `get_module_info`
-
-Get detailed information about a specific module.
-
-**Parameters**:
-- `projectPath` (string, required): Project root path
-- `modulePath` (string, required): Relative path to module
-
-**Example**:
-```json
-{
-  "projectPath": "./",
-  "modulePath": "src/api/users.ts"
-}
-```
-
-**Response**:
-```json
-{
-  "module": "src/api/users.ts",
-  "imports": ["src/db/models", "src/auth/middleware", "express"],
-  "exports": ["UserController", "userRouter"],
-  "dependents": ["src/server.ts", "src/api/index.ts"],
-  "complexity": 15,
-  "linesOfCode": 234,
-  "responsibilities": ["User CRUD", "Authentication", "Validation"]
-}
-```
-
-### 3. `find_circular_deps`
-
-Find all circular dependencies in the project.
-
-**Parameters**:
-- `projectPath` (string, required): Path to project
-
-**Example**:
-```json
-{
-  "projectPath": "./src"
-}
-```
-
-**Response**:
-```json
-{
-  "circularDependencies": [
-    {
-      "cycle": ["auth/login.ts", "auth/session.ts", "auth/login.ts"],
-      "length": 2,
-      "severity": "high"
-    },
-    {
-      "cycle": ["utils/a.ts", "utils/b.ts", "utils/c.ts", "utils/a.ts"],
-      "length": 3,
-      "severity": "medium"
-    }
-  ],
-  "totalCount": 2
-}
-```
-
-## 📊 Understanding Metrics
-
-### Modularity Score (0-100)
-
-Measures how well-separated modules are:
-- **80-100**: Excellent modularity
-- **60-79**: Good modularity
-- **40-59**: Needs improvement
-- **0-39**: Poor modularity
-
-### Coupling (0.0-1.0)
-
-Measures dependency between modules:
-- **0.0-0.3**: Low coupling (good)
-- **0.3-0.5**: Medium coupling
-- **0.5-0.7**: High coupling (bad)
-- **0.7-1.0**: Very high coupling (refactor!)
-
-### Cohesion (0.0-1.0)
-
-Measures how focused a module is:
-- **0.7-1.0**: High cohesion (good)
-- **0.5-0.7**: Medium cohesion
-- **0.3-0.5**: Low cohesion (bad)
-- **0.0-0.3**: Very low cohesion (refactor!)
-
-## 🎨 Dependency Graphs
-
-### Generating Graphs
-
-```json
-{
-  "projectPath": "./src",
-  "config": {
-    "generateGraph": true
-  }
-}
-```
-
-Returns Mermaid diagram:
-
-```mermaid
-graph TD
-    A[auth/login.ts] --> B[auth/session.ts]
-    B --> C[db/users.ts]
-    A --> D[utils/validation.ts]
-    B --> A
-    style B fill:#f96
-```
-
-### Graph Features
-
-- **Red nodes**: Part of circular dependency
-- **Yellow nodes**: High coupling
-- **Green nodes**: Well-designed modules
-- **Thick arrows**: Heavy dependencies
-- **Dashed arrows**: Optional dependencies
-
-## 🏗️ Layer Architecture
-
-### Define Layer Rules
-
-```json
-{
-  "config": {
     "layerRules": {
       "presentation": ["business"],
       "business": ["data"],
       "data": []
+    },
+    "excludePatterns": ["node_modules", "dist", "test"]
+  }
+}
+```
+
+**Returns:**
+```typescript
+{
+  "success": true,
+  "analysis": {
+    "modules": 47,
+    "dependencies": 128,
+    "circularDependencies": [
+      {
+        "cycle": ["auth.ts", "user.ts", "auth.ts"],
+        "length": 2,
+        "severity": "high"
+      }
+    ],
+    "layerViolations": [
+      {
+        "from": "presentation/UserComponent.tsx",
+        "to": "data/Database.ts",
+        "rule": "presentation should not depend on data",
+        "severity": "high"
+      }
+    ],
+    "graph": "graph TD\n  A[auth] --> B[user]\n  B --> C[database]",
+    "metrics": {
+      "avgDependencies": 2.7,
+      "maxDependencies": 12,
+      "cohesion": 0.75,
+      "coupling": 0.35
     }
+  }
+}
+```
+
+### Tool: `get_module_info`
+
+Get detailed information about a specific module.
+
+**Parameters:**
+- `projectPath` (required): Path to the project root
+- `modulePath` (required): Relative path to the module
+
+**Example:**
+```typescript
+{
+  "projectPath": "/path/to/project",
+  "modulePath": "src/services/auth.ts"
+}
+```
+
+**Returns:**
+```typescript
+{
+  "success": true,
+  "module": {
+    "path": "src/services/auth.ts",
+    "imports": [
+      "src/models/user.ts",
+      "src/utils/crypto.ts",
+      "jsonwebtoken"
+    ],
+    "exports": [
+      "authenticateUser",
+      "generateToken",
+      "verifyToken"
+    ],
+    "dependencies": 3,
+    "dependents": 8,
+    "lines": 142,
+    "complexity": 15
+  }
+}
+```
+
+### Tool: `find_circular_deps`
+
+Find all circular dependencies in the project.
+
+**Parameters:**
+- `projectPath` (required): Path to the project root
+
+**Example:**
+```typescript
+{
+  "projectPath": "/path/to/project"
+}
+```
+
+**Returns:**
+```typescript
+{
+  "success": true,
+  "circularDependencies": [
+    {
+      "cycle": ["auth.ts", "user.ts", "permissions.ts", "auth.ts"],
+      "length": 3,
+      "files": [
+        "/path/to/project/src/auth.ts",
+        "/path/to/project/src/user.ts",
+        "/path/to/project/src/permissions.ts"
+      ],
+      "severity": "high",
+      "suggestions": [
+        "Extract shared interfaces to a separate file",
+        "Use dependency injection",
+        "Introduce an intermediary module"
+      ]
+    }
+  ],
+  "totalCycles": 2,
+  "summary": "Found 2 circular dependency cycles affecting 6 modules"
+}
+```
+
+## Dependency Graph Visualization
+
+### Mermaid Format
+
+The tool generates Mermaid diagrams that can be rendered in GitHub, GitLab, or any Mermaid-compatible viewer:
+
+```mermaid
+graph TD
+  A[auth] --> B[user]
+  A --> C[crypto]
+  B --> D[database]
+  B --> E[validation]
+  C --> F[config]
+  D --> F
+```
+
+### Graph Types
+
+**Module Dependency Graph:**
+Shows how modules depend on each other.
+
+**Layer Architecture Graph:**
+Visualizes architectural layers and their relationships.
+
+**Circular Dependency Graph:**
+Highlights dependency cycles for easier debugging.
+
+## Layer Rules Configuration
+
+### Clean Architecture Example
+
+```typescript
+{
+  "layerRules": {
+    "presentation": ["application"],
+    "application": ["domain"],
+    "domain": [],
+    "infrastructure": ["domain"]
   }
 }
 ```
 
 This enforces:
-- Presentation layer can only depend on business layer
-- Business layer can only depend on data layer
-- Data layer has no dependencies
+- Presentation layer can only depend on Application layer
+- Application layer can only depend on Domain layer
+- Domain layer has no dependencies (pure business logic)
+- Infrastructure layer can only depend on Domain layer
 
-### Layer Violations
+### MVC Architecture Example
 
-```json
+```typescript
 {
-  "layerViolations": [
-    {
-      "from": "presentation/UserView.ts",
-      "to": "data/UserRepository.ts",
-      "violation": "Presentation layer cannot directly access data layer",
-      "severity": "high"
-    }
-  ]
+  "layerRules": {
+    "views": ["controllers"],
+    "controllers": ["models", "services"],
+    "models": [],
+    "services": ["models"]
+  }
 }
 ```
 
-## 🔍 Common Patterns Detected
+### Hexagonal Architecture Example
 
-### 1. Circular Dependencies
-
-**Problem**: Module A imports B, B imports C, C imports A
-
-**Impact**:
-- Hard to test in isolation
-- Difficult to understand
-- Can cause initialization issues
-- Makes code harder to maintain
-
-**Solution**:
-- Extract shared code to new module
-- Use dependency injection
-- Introduce interfaces
-- Refactor to remove cycle
-
-### 2. God Objects
-
-**Problem**: Module imported by 20+ other modules
-
-**Impact**:
-- Central point of failure
-- Hard to modify
-- Testing becomes complex
-- Violates Single Responsibility
-
-**Solution**:
-- Split into smaller, focused modules
-- Apply Single Responsibility Principle
-- Create service modules
-
-### 3. Feature Envy
-
-**Problem**: Module uses many methods/properties from another module
-
-**Impact**:
-- Logic in wrong place
-- High coupling
-- Duplication likely
-
-**Solution**:
-- Move logic to the module it uses most
-- Extract to shared utility
-- Introduce delegation
-
-## 📈 Usage Examples
-
-### Example 1: Quick Health Check
-
-**AI Prompt**: "What's the overall architecture health?"
-
-**Output**:
-```
-Architecture Health Report:
-
-Overall Score: 72/100
-
-✅ Strengths:
-- Good modularity (78/100)
-- Reasonable cohesion (0.72)
-- Clean separation in business logic
-
-⚠️  Issues:
-- 3 circular dependencies detected
-- 2 layer violations
-- High coupling in utils module (0.45)
-
-🔧 Recommendations:
-1. Break circular dependency: auth/login ↔ auth/session
-2. Fix layer violation: UserView → UserRepository
-3. Split utils/helpers.ts (25 dependencies)
+```typescript
+{
+  "layerRules": {
+    "adapters": ["ports", "domain"],
+    "ports": ["domain"],
+    "domain": []
+  }
+}
 ```
 
-### Example 2: Module Deep Dive
+## Best Practices
 
-**AI Prompt**: "Analyze src/api/users.ts in detail"
+### 1. Run Architecture Analysis Regularly
 
-**Output**:
 ```
-Module Analysis: src/api/users.ts
-
-Dependencies (In): 8
-  - src/db/models/User
-  - src/auth/middleware
-  - express
-  - src/utils/validation
-  - src/services/email
-  - ...
-
-Dependents (Out): 3
-  - src/server.ts
-  - src/api/index.ts
-  - src/tests/api.test.ts
-
-Metrics:
-  Complexity: 15 (moderate)
-  Lines of Code: 234
-  Responsibilities: 3 (CRUD, Auth, Validation)
-
-Issues:
-  ⚠️  High coupling (8 dependencies)
-  ⚠️  Mixed concerns (auth + CRUD)
-
-Recommendations:
-  → Extract validation to middleware
-  → Separate auth concerns
-  → Consider repository pattern
+Run before major refactorings:
+"Analyze architecture before I start refactoring the auth module"
 ```
 
-### Example 3: Dependency Graph
+### 2. Enforce Layer Rules in CI/CD
 
-**AI Prompt**: "Generate dependency graph for auth module"
-
-**Output**:
-```mermaid
-graph TD
-    A[auth/login.ts] --> B[auth/session.ts]
-    A --> C[auth/validate.ts]
-    B --> D[db/users.ts]
-    C --> E[utils/crypto.ts]
-    B --> A
-    style B fill:#f96
-    style A fill:#f96
+```
+Fail builds on layer violations:
+"Check for layer violations with strict rules"
 ```
 
-## 🛠️ Integration Patterns
+### 3. Monitor Circular Dependencies
+
+```
+Track circular dependencies over time:
+"Find circular dependencies and compare with last analysis"
+```
+
+### 4. Visualize Complex Modules
+
+```
+Generate graphs for high-coupling areas:
+"Show dependency graph for the services module"
+```
+
+### 5. Document Architecture Decisions
+
+```
+Use generated graphs in documentation:
+"Generate architecture diagram for the README"
+```
+
+## Common Use Cases
+
+### Pre-Merge Checks
+
+```
+Verify architecture hasn't degraded:
+"Check for new circular dependencies in this PR"
+```
+
+### Refactoring Planning
+
+```
+Identify refactoring candidates:
+"Find modules with highest coupling for refactoring"
+```
+
+### Onboarding Documentation
+
+```
+Generate architecture diagrams for new developers:
+"Create dependency graph showing the main application flow"
+```
+
+### Technical Debt Assessment
+
+```
+Measure architecture quality:
+"Analyze architecture and show metrics trends"
+```
+
+## Metrics Explained
+
+### Average Dependencies
+
+Number of dependencies per module. Lower is better.
+
+- **0-3**: Well-modularized
+- **3-6**: Moderate coupling
+- **6-10**: High coupling, consider refactoring
+- **10+**: Very high coupling, refactoring recommended
+
+### Cohesion
+
+How well module elements belong together (0-1).
+
+- **0.7-1.0**: High cohesion (good)
+- **0.4-0.7**: Moderate cohesion
+- **0-0.4**: Low cohesion (refactor recommended)
+
+### Coupling
+
+How dependent modules are on each other (0-1).
+
+- **0-0.3**: Low coupling (good)
+- **0.3-0.6**: Moderate coupling
+- **0.6-1.0**: High coupling (refactoring needed)
+
+## Breaking Circular Dependencies
+
+### Strategy 1: Extract Interface
+
+```typescript
+// Before: auth.ts ↔ user.ts
+
+// After: Create shared types
+// types.ts
+export interface IUser { ... }
+
+// auth.ts
+import { IUser } from './types';
+
+// user.ts
+import { IUser } from './types';
+```
+
+### Strategy 2: Dependency Injection
+
+```typescript
+// Before: Direct dependency
+
+// After: Inject dependency
+class AuthService {
+  constructor(private userService: IUserService) {}
+}
+```
+
+### Strategy 3: Event-Driven
+
+```typescript
+// Before: Direct call
+
+// After: Emit event
+eventEmitter.emit('user.created', user);
+```
+
+### Strategy 4: Intermediary Module
+
+```typescript
+// Before: A ↔ B
+
+// After: A → C ← B
+// C becomes the single source of truth
+```
+
+## Integration with Other Tools
 
 ### With Smart Reviewer
 
 ```
-1. Analyze architecture → Find problematic modules
-2. Review those modules → Get code quality issues
-3. Compare metrics → Architecture + Code quality
+1. Architecture Analyzer finds coupling issues
+2. Smart Reviewer suggests refactoring patterns
+3. Apply changes and re-analyze
 ```
 
 ### With Refactor Assistant
 
 ```
 1. Find circular dependencies
-2. Ask AI to refactor using dependency injection
-3. Verify dependency is removed
+2. Use refactor-assistant to extract functions
+3. Re-analyze to verify cycle is broken
 ```
 
-### With Test Generator
+### With Doc Generator
 
 ```
-1. Find modules with high complexity
-2. Generate tests for those modules
-3. Verify testability improves
+1. Generate dependency graph
+2. Use doc-generator to create architecture documentation
+3. Include diagrams in README
 ```
 
-## 📚 Best Practices
+## Advanced Features
 
-1. **Run regularly**: Check architecture weekly
-2. **Set thresholds**: Define acceptable modularity/coupling
-3. **Track trends**: Monitor metrics over time
-4. **Fix violations**: Address layer violations immediately
-5. **Document rules**: Define and enforce layer architecture
-6. **Review graphs**: Visualize dependencies periodically
+### Exclude Patterns
 
-## 🔧 Configuration Examples
+Exclude specific directories or files:
 
-### Strict Mode
-
-```json
+```typescript
 {
-  "config": {
-    "detectCircular": true,
-    "layerRules": {
-      "controllers": ["services"],
-      "services": ["repositories"],
-      "repositories": ["models"],
-      "models": []
-    },
-    "maxComplexity": 10,
-    "maxCoupling": 0.3
-  }
+  "excludePatterns": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
 }
 ```
 
-### Legacy Project Mode
+### Max Depth Control
 
-```json
+Limit directory traversal depth:
+
+```typescript
 {
-  "config": {
-    "detectCircular": true,
-    "generateGraph": false,
-    "excludePatterns": [
-      "node_modules/**",
-      "legacy/**",
-      "vendor/**"
-    ],
-    "maxDepth": 5
-  }
+  "maxDepth": 5  // Only analyze 5 levels deep
 }
 ```
 
-## 🆘 Troubleshooting
+### Custom Layer Detection
 
-### Too Many Circular Dependencies
+Automatically detect layers from directory structure:
 
-**Problem**: 50+ circular dependencies found
+```typescript
+// Auto-detects layers from:
+// src/
+//   presentation/
+//   application/
+//   domain/
+//   infrastructure/
+```
 
-**Solution**:
-- Start with shortest cycles (length 2)
-- Focus on one layer at a time
-- Use dependency injection
-- Extract interfaces
+## Troubleshooting
 
-### Graph Too Large
+### Analysis is slow
 
-**Problem**: Mermaid graph unreadable
+- Reduce maxDepth
+- Add exclude patterns for large directories
+- Analyze specific modules instead of entire project
 
-**Solution**:
-- Analyze specific subdirectories
-- Use `maxDepth` to limit
-- Generate multiple smaller graphs
-- Focus on problematic modules only
+### False positive circular dependencies
 
-### False Positives
+- Check for re-exports
+- Verify type-only imports
+- Review dynamic imports
 
-**Problem**: Reporting valid dependencies as violations
+### Layer violations not detected
 
-**Solution**:
-- Adjust `layerRules`
-- Add to `excludePatterns`
-- Check module boundaries definition
-- Verify layer assignment
+- Verify layerRules configuration
+- Check module paths match layer names
+- Ensure excludePatterns don't exclude layer directories
 
-## 📖 See Also
+### Graph too complex to read
+
+- Analyze smaller modules
+- Increase exclude patterns
+- Focus on specific subsystems
+
+## Performance Tips
+
+1. **Cache results** for faster subsequent analyses
+2. **Exclude build artifacts** (dist, node_modules)
+3. **Analyze incrementally** (only changed modules)
+4. **Use maxDepth** to limit deep traversals
+
+## Related Tools
 
 - [Smart Reviewer](Smart-Reviewer) - Code quality analysis
-- [Refactor Assistant](Refactor-Assistant) - Fix architecture issues
-- [Integration Patterns](Integration-Patterns) - Chain with other tools
-- [Best Practices](Best-Practices) - Architecture guidelines
+- [Refactor Assistant](Refactor-Assistant) - Refactoring assistance
+- [Doc Generator](Doc-Generator) - Architecture documentation
+- [Security Scanner](Security-Scanner) - Security analysis
+
+## See Also
+
+- [Quick Start Guide](Quick-Start)
+- [Orchestrator](Orchestrator)
+- [Usage Guide](https://github.com/j0KZ/mcp-agents/blob/main/USAGE_GUIDE.md)
+- [Full Documentation](Home)
 
 ---
 
-**[← Back to Home](Home)** | **[Next: Test Generator →](Test-Generator)**
+**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) or check the [Troubleshooting Guide](Troubleshooting)

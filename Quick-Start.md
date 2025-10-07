@@ -1,300 +1,197 @@
-Get up and running with MCP Agents in less than 5 minutes!
+# Quick Start Guide
 
-## 📋 Prerequisites
+Get up and running with MCP Agent Toolkit in **5 minutes**!
 
-- **Node.js** 18+ and npm
-- An MCP-compatible AI editor:
-  - [Claude Code](https://claude.ai/claude-code) (recommended)
-  - [Cursor](https://cursor.sh/)
-  - [Windsurf](https://codeium.com/windsurf)
-  - [Roo Code](https://roo.dev/)
-  - Any MCP-compatible client
-
-## 🚀 Installation Methods
-
-### Method 1: Global Installation (Recommended)
+## 🚀 One-Line Installation
 
 ```bash
-# Install your preferred MCPs globally
-npm install -g @j0kz/smart-reviewer-mcp
-npm install -g @j0kz/test-generator-mcp
-npm install -g @j0kz/architecture-analyzer-mcp
-npm install -g @j0kz/security-scanner-mcp
+npx @j0kz/mcp-agents@latest
 ```
 
-### Method 2: npx (No Installation)
+That's it! The installer automatically:
+- ✅ Detects your editor (Claude, Cursor, Windsurf, VS Code, etc.)
+- ✅ Configures all 9 MCP tools
+- ✅ Clears npm cache to prevent issues
+- ✅ Fixes malformed config files
 
-Use MCPs without installing:
+**Restart your editor and start using AI-powered development tools immediately!**
+
+## 📱 Editor-Specific Installation
 
 ```bash
-npx @j0kz/smart-reviewer-mcp
-```
-
-### Method 3: Project-Level Installation
-
-```bash
-# In your project directory
-npm install --save-dev @j0kz/smart-reviewer-mcp @j0kz/test-generator-mcp
-```
-
-## ⚙️ Configuration
-
-### Claude Code
-
-1. Open settings: `Ctrl+,` (Windows/Linux) or `Cmd+,` (Mac)
-2. Search for "MCP"
-3. Add to `mcp_servers`:
-
-```json
-{
-  "mcpServers": {
-    "smart-reviewer": {
-      "command": "smart-reviewer-mcp",
-      "args": []
-    },
-    "test-generator": {
-      "command": "test-generator-mcp",
-      "args": []
-    },
-    "architecture-analyzer": {
-      "command": "architecture-analyzer-mcp",
-      "args": []
-    }
-  }
-}
-```
-
-Or using npx:
-
-```json
-{
-  "mcpServers": {
-    "smart-reviewer": {
-      "command": "npx",
-      "args": ["-y", "@j0kz/smart-reviewer-mcp"]
-    }
-  }
-}
-```
-
-### Cursor
-
-1. Open settings: `File > Preferences > Settings`
-2. Search for "MCP Servers"
-3. Click "Edit in settings.json"
-4. Add the same configuration as above
-
-### Windsurf
-
-1. Open `.windsurf/mcp_config.json` in your project
-2. Add MCP server configuration:
-
-```json
-{
-  "servers": {
-    "smart-reviewer": {
-      "command": "npx",
-      "args": ["-y", "@j0kz/smart-reviewer-mcp"]
-    }
-  }
-}
+npx @j0kz/mcp-agents@latest cursor     # Cursor
+npx @j0kz/mcp-agents@latest windsurf   # Windsurf
+npx @j0kz/mcp-agents@latest vscode     # VS Code
+npx @j0kz/mcp-agents@latest roo        # Roo Code
 ```
 
 ## ✅ Verify Installation
 
-After configuration, restart your editor and verify MCPs are loaded:
+After restarting your editor, verify the tools are available:
 
-### In Claude Code/Cursor
-- Open command palette: `Ctrl+Shift+P`
-- Type "MCP" to see available MCPs
-- Or simply ask: "What MCP tools are available?"
+1. **In Claude Code/Cursor:** Type `@` and you should see all 9 MCP tools listed
+2. **Check config file:**
+   - **Claude Code:** `%APPDATA%\Claude\claude_desktop_config.json` (Windows) or `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac)
+   - **Cursor:** `.cursorrules` or `.cursor/mcp.json`
+   - **Windsurf:** `.windsurfrules`
 
-### Test Smart Reviewer
+## 🎯 First Usage Examples
 
-Create a test file `test.js`:
-
-```javascript
-var x = 1;
-if (x == 1) {
-  console.log('test');
-}
-```
-
-Ask your AI:
-```
-Review test.js and find issues
-```
-
-Expected response includes:
-- ❌ Use `const` instead of `var`
-- ❌ Use `===` instead of `==`
-- ❌ Remove `console.log` before production
-
-## 🎯 Your First Workflows
-
-### Workflow 1: Code Review
+### 1. Code Review with Auto-Fixes
 
 ```
-1. Ask: "Review src/index.ts for code quality issues"
-2. AI uses Smart Reviewer MCP
-3. Get detailed analysis with auto-fix suggestions
-4. Ask: "Apply the suggested fixes"
-5. Code is automatically improved!
+Can you review src/app.ts using smart-reviewer?
 ```
 
-### Workflow 2: Generate Tests
+**Expected output:**
+- Code quality metrics (complexity, maintainability)
+- List of issues with severity levels
+- Auto-fixable suggestions
+- Detailed recommendations
+
+### 2. Generate Tests
 
 ```
-1. Ask: "Generate tests for src/utils.ts"
-2. AI uses Test Generator MCP
-3. Get comprehensive test suite with edge cases
-4. Tests are written to src/utils.test.ts
+Generate comprehensive tests for src/utils/parser.ts using test-generator
 ```
 
-### Workflow 3: Architecture Analysis
+**Expected output:**
+- Complete test suite with describe/it blocks
+- Edge case coverage
+- Error handling tests
+- TypeScript type coverage
+
+### 3. Analyze Architecture
 
 ```
-1. Ask: "Analyze the architecture of this project"
-2. AI uses Architecture Analyzer MCP
-3. Get dependency graph and circular dependency detection
-4. Receive actionable recommendations
+Use architecture-analyzer to check for circular dependencies in my project
 ```
 
-## 🔧 Common Commands
+**Expected output:**
+- Dependency graph (Mermaid diagram)
+- Circular dependency detection
+- Module cohesion/coupling metrics
+- Architecture improvement suggestions
 
-### Smart Reviewer
-```
-- "Review this file for code quality"
-- "Find all issues in src/"
-- "Apply auto-fixes to this code"
-- "Check code complexity of src/index.ts"
-```
+### 4. Security Scan
 
-### Test Generator
 ```
-- "Generate tests for this file"
-- "Create Jest tests with edge cases"
-- "Write tests for all functions in src/utils.ts"
+Scan the entire project for security vulnerabilities using security-scanner
 ```
 
-### Architecture Analyzer
-```
-- "Analyze project architecture"
-- "Find circular dependencies"
-- "Generate dependency graph"
-- "Check for layer violations"
-```
+**Expected output:**
+- OWASP Top 10 vulnerability check
+- Hardcoded secret detection
+- SQL injection / XSS pattern detection
+- Severity-ranked findings
 
-### Security Scanner
+### 5. Design an API
+
 ```
-- "Scan for security vulnerabilities"
-- "Find hardcoded secrets"
-- "Check for SQL injection risks"
-- "Audit dependencies for CVEs"
+Use api-designer to create a REST API for a blog system with users, posts, and comments
 ```
 
-### API Designer
-```
-- "Design a REST API for user management"
-- "Generate OpenAPI spec for this project"
-- "Create GraphQL schema for blog posts"
-```
+**Expected output:**
+- Complete OpenAPI 3.0 specification
+- RESTful endpoint design
+- Request/response schemas
+- Authentication configuration
 
-### DB Schema Designer
-```
-- "Design a database schema for e-commerce"
-- "Generate PostgreSQL migration"
-- "Create ER diagram for this schema"
-```
+## 🔄 Common Workflows
 
-### Doc Generator
+### Pre-Commit Workflow
+
 ```
-- "Generate JSDoc for this file"
-- "Create README for this project"
-- "Generate API documentation"
+1. Review my changes with smart-reviewer (strict mode)
+2. Run security-scanner on modified files
+3. Check architecture-analyzer for any new circular dependencies
+4. Generate tests for untested functions using test-generator
 ```
 
-### Refactor Assistant
+### API Development Workflow
+
 ```
-- "Extract this code block to a function"
-- "Convert callbacks to async/await"
-- "Apply factory pattern to this code"
-```
-
-## 🚨 Troubleshooting
-
-### MCP Not Appearing
-
-**Problem**: MCP tools not showing up in editor
-
-**Solution**:
-1. Verify installation: `npm list -g | grep mcp`
-2. Check configuration syntax (valid JSON)
-3. Restart editor completely
-4. Check editor logs for errors
-
-### Command Not Found
-
-**Problem**: `command not found: smart-reviewer-mcp`
-
-**Solution**:
-```bash
-# Check npm global bin path
-npm config get prefix
-
-# Add to PATH (Linux/Mac)
-echo 'export PATH="$PATH:$(npm config get prefix)/bin"' >> ~/.bashrc
-source ~/.bashrc
-
-# Or use npx
-npx @j0kz/smart-reviewer-mcp
+1. Design the API spec using api-designer
+2. Generate API client code
+3. Create database schema with db-schema
+4. Generate documentation with doc-generator
 ```
 
-### Permission Errors
+### Refactoring Workflow
 
-**Problem**: `EACCES: permission denied`
-
-**Solution**:
-```bash
-# Fix npm permissions (Linux/Mac)
-sudo chown -R $(whoami) $(npm config get prefix)/{lib/node_modules,bin,share}
-
-# Or use npx (no permissions needed)
-npx @j0kz/smart-reviewer-mcp
 ```
-
-### Slow Performance
-
-**Problem**: MCPs running slowly
-
-**Solution**:
-- Use file-level operations instead of project-wide
-- Enable caching (see [Performance Optimization](Performance-Optimization))
-- Increase Node.js memory: `NODE_OPTIONS=--max-old-space-size=4096`
+1. Use refactor-assistant to extract this function into smaller pieces
+2. Simplify these nested conditionals with guard clauses
+3. Apply the strategy pattern to this switch statement
+4. Review the refactored code with smart-reviewer
+```
 
 ## 📚 Next Steps
 
-Now that you're set up, explore:
+- **[Tool Documentation](Home#-whats-inside)** - Learn about each tool
+- **[Orchestrator](Orchestrator)** - Chain tools together
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+- **[Usage Guide](https://github.com/j0KZ/mcp-agents/blob/main/USAGE_GUIDE.md)** - Recommended usage patterns
 
-1. **[Integration Patterns](Integration-Patterns)** - Chain multiple MCPs together
-2. **[Performance Optimization](Performance-Optimization)** - Speed up with caching
-3. **[Custom Workflows](Custom-Workflows)** - Build advanced pipelines
-4. **[API Reference](API-Reference)** - Deep dive into MCP APIs
+## 🆘 Troubleshooting
 
-## 🎓 Learning Resources
+### Tools not showing up in editor
 
-- **[Examples](Examples)** - Real-world usage examples
-- **[Recipes](Recipes)** - Common workflow patterns
-- **[Best Practices](Best-Practices)** - Recommended approaches
-- **[Video Tutorials](https://github.com/j0kz/mcp-agents#videos)** - Video guides
+1. **Restart your editor** (required after installation)
+2. Check config file exists and is valid JSON
+3. Run installer again: `npx @j0kz/mcp-agents@latest`
 
-## 🆘 Get Help
+### Permission errors
 
-- 📖 [Troubleshooting Guide](Troubleshooting)
-- 💬 [GitHub Discussions](https://github.com/j0kz/mcp-agents/discussions)
-- 🐛 [Report an Issue](https://github.com/j0kz/mcp-agents/issues)
-- 📧 Contact: Open an issue on GitHub
+```bash
+# Clear npm cache
+npm cache clean --force
+
+# Try installation again
+npx @j0kz/mcp-agents@latest
+```
+
+### Config file is malformed
+
+The installer automatically fixes malformed JSON. If issues persist:
+
+```bash
+# Backup your config
+cp ~/.config/claude/claude_desktop_config.json ~/.config/claude/claude_desktop_config.json.backup
+
+# Reinstall
+npx @j0kz/mcp-agents@latest
+```
+
+## 💡 Pro Tips
+
+1. **Use specific tool names** in your prompts for better results
+   - ✅ Good: "Use smart-reviewer to analyze this file"
+   - ❌ Less effective: "Review this file"
+
+2. **Chain tools together** for comprehensive workflows
+   ```
+   First review with smart-reviewer, then generate tests with test-generator,
+   then scan for security issues with security-scanner
+   ```
+
+3. **Leverage orchestrator** for complex multi-step workflows
+   ```
+   Use orchestrator to run the pre-commit workflow on my staged files
+   ```
+
+4. **Check coverage regularly** with doc-generator
+   ```
+   Generate API documentation for all my TypeScript source files
+   ```
+
+## 📖 Learn More
+
+- [Installation Guide](Installation) - Detailed setup instructions
+- [Installation](Installation) - Editor-specific guides
+- [Full Documentation](Home) - Full tool API documentation
+- [Examples](https://github.com/j0KZ/mcp-agents/tree/main/examples) - Real-world usage examples
 
 ---
 
-**[← Back to Home](Home)** | **[Configuration Guide →](Configuration)**
+**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) or check the [Troubleshooting Guide](Troubleshooting)
