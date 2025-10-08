@@ -28,7 +28,67 @@ npx @j0kz/mcp-agents@latest
 ### Install Only Doc Generator
 **Claude Code:**
 ```bash
-claude mcp add doc-generator "npx @j0kz/doc-generator-mcp" --scope user
+claude mcp add doc-generator "npx @j0kz/doc-generator-mcp@latest" --scope user
+```
+
+**Cursor/Windsurf:** Add to `mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "doc-generator": {
+      "command": "npx",
+      "args": ["-y", "@j0kz/doc-generator-mcp@latest"]
+    }
+  }
+}
+```
+
+## Usage Examples
+
+### Generate JSDoc Comments
+
+```
+You: "Add JSDoc comments to all functions in auth.ts"
+AI: Generated comprehensive JSDoc with:
+    - Function descriptions
+    - @param tags with types
+    - @returns documentation
+    - @throws for error cases...
+```
+
+### Create README
+
+```
+You: "Generate README for this project"
+AI: Created professional README with:
+    - Installation instructions
+    - Usage examples
+    - API reference
+    - Contributing guidelines
+    - Badges and TOC...
+```
+
+### Generate API Documentation
+
+```
+You: "Create API docs from all TypeScript files in src/"
+AI: Generated API documentation with:
+    - All exported functions
+    - Class documentation
+    - Interface definitions
+    - Type aliases
+    - Examples for each API...
+```
+
+### Create Changelog from Git
+
+```
+You: "Generate changelog from v1.0.0 to v1.1.0"
+AI: Created changelog with:
+    - 5 new features
+    - 3 bug fixes
+    - 2 performance improvements
+    - Grouped by type and author...
 ```
 
 ## API Reference
@@ -207,12 +267,102 @@ Follow commit conventions for better changelogs:
 "feat: add dark mode support"
 ```
 
+## Common Use Cases
+
+### Open Source Project
+
+```
+Generate complete documentation suite:
+"Create full docs with README, API docs, and changelog"
+```
+
+### Internal Library
+
+```
+Document internal APIs:
+"Generate JSDoc for all exported functions in src/"
+```
+
+### Release Management
+
+```
+Track changes between versions:
+"Create changelog from v2.0.0 to v2.1.0"
+```
+
+### Onboarding Documentation
+
+```
+Help new developers:
+"Generate comprehensive README with usage examples"
+```
+
+## Troubleshooting
+
+### JSDoc not inferring types
+
+- Ensure TypeScript files have type annotations
+- Set `inferTypes: true` in config
+- Verify TypeScript version compatibility
+
+### README missing sections
+
+- Check package.json exists
+- Provide config with required sections
+- Manually add domain-specific content
+
+### Changelog has no commits
+
+- Verify git repository exists
+- Check commit range (fromTag/toTag)
+- Ensure commits follow conventional format
+
+### API docs incomplete
+
+- Verify all files are exported
+- Check file glob patterns
+- Ensure files are valid TypeScript/JavaScript
+
+## Integration with Other Tools
+
+### With Test Generator
+
+```
+1. Generate API documentation
+2. Use test-generator to create tests matching docs
+3. Keep tests and docs synchronized
+```
+
+### With API Designer
+
+```
+1. Design API with api-designer
+2. Generate OpenAPI spec
+3. Use doc-generator for markdown docs
+```
+
+### With Smart Reviewer
+
+```
+1. Review code quality
+2. Add JSDoc where missing
+3. Verify documentation completeness
+```
+
 ## Related Tools
 
 - [API Designer](API-Designer) - API specifications
 - [Smart Reviewer](Smart-Reviewer) - Code quality
 - [Test Generator](Test-Generator) - Test documentation
+- [DB Schema Designer](DB-Schema-Designer) - Database documentation
+
+## See Also
+
+- [Quick Start Guide](Quick-Start)
+- [Orchestrator](Orchestrator)
+- [Usage Guide](https://github.com/j0KZ/mcp-agents/blob/main/USAGE_GUIDE.md)
+- [Full Documentation](Home)
 
 ---
 
-**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues)
+**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) or check the [Troubleshooting Guide](Troubleshooting)

@@ -30,7 +30,7 @@ npx @j0kz/mcp-agents@latest
 
 **Claude Code:**
 ```bash
-claude mcp add test-generator "npx @j0kz/test-generator-mcp" --scope user
+claude mcp add test-generator "npx @j0kz/test-generator-mcp@latest" --scope user
 ```
 
 **Cursor/Windsurf:** Add to `mcp_config.json`:
@@ -39,7 +39,7 @@ claude mcp add test-generator "npx @j0kz/test-generator-mcp" --scope user
   "mcpServers": {
     "test-generator": {
       "command": "npx",
-      "args": ["@j0kz/test-generator-mcp"]
+      "args": ["-y", "@j0kz/test-generator-mcp@latest"]
     }
   }
 }

@@ -26,16 +26,19 @@ npx @j0kz/mcp-agents@latest
 ```
 
 ### Install Only Orchestrator
+
+**Claude Code:**
 ```bash
-npm install -g @j0kz/orchestrator-mcp
+claude mcp add orchestrator "npx @j0kz/orchestrator-mcp@latest" --scope user
 ```
 
-**Claude Code Configuration:**
+**Cursor/Windsurf:** Add to `mcp_config.json`:
 ```json
 {
   "mcpServers": {
     "orchestrator": {
-      "command": "orchestrator-mcp"
+      "command": "npx",
+      "args": ["-y", "@j0kz/orchestrator-mcp@latest"]
     }
   }
 }

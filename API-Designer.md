@@ -28,7 +28,7 @@ npx @j0kz/mcp-agents@latest
 ### Install Only API Designer
 **Claude Code:**
 ```bash
-claude mcp add api-designer "npx @j0kz/api-designer-mcp" --scope user
+claude mcp add api-designer "npx @j0kz/api-designer-mcp@latest" --scope user
 ```
 
 **Cursor/Windsurf:** Add to `mcp_config.json`:
@@ -37,10 +37,46 @@ claude mcp add api-designer "npx @j0kz/api-designer-mcp" --scope user
   "mcpServers": {
     "api-designer": {
       "command": "npx",
-      "args": ["@j0kz/api-designer-mcp"]
+      "args": ["-y", "@j0kz/api-designer-mcp@latest"]
     }
   }
 }
+```
+
+## Usage Examples
+
+### Design a REST API
+
+```
+You: "Design a REST API for a blog with users, posts, and comments"
+AI: *Creates OpenAPI spec* Generated complete API with endpoints:
+    - GET/POST /users, GET/PUT/DELETE /users/{id}
+    - GET/POST /posts, GET/PUT/DELETE /posts/{id}
+    - GET/POST /posts/{postId}/comments...
+```
+
+### Generate Client Code
+
+```
+You: "Generate TypeScript client for this API"
+AI: Created TypeScript SDK with full type definitions, axios integration,
+    error handling, and async/await support...
+```
+
+### Create GraphQL Schema
+
+```
+You: "Design a GraphQL schema for an e-commerce platform"
+AI: Generated schema with: Product, Category, Order, User types,
+    queries, mutations, and subscriptions...
+```
+
+### Validate API Design
+
+```
+You: "Check if this API follows REST best practices"
+AI: Found 3 issues: Missing versioning, inconsistent naming (camelCase vs
+    snake_case), pagination not implemented...
 ```
 
 ## API Reference
@@ -179,12 +215,75 @@ type Mutation {
 }
 ```
 
+## Best Practices
+
+### 1. Version Your API
+
+```
+Always include versioning:
+"/v1/users" or via headers "Accept: application/vnd.api.v1+json"
+```
+
+### 2. Use Proper HTTP Methods
+
+```
+GET - Read data
+POST - Create new resource
+PUT - Update entire resource
+PATCH - Update partial resource
+DELETE - Remove resource
+```
+
+### 3. Implement Pagination
+
+```
+GET /users?page=1&limit=20
+GET /users?offset=0&limit=20
+GET /users?cursor=abc123
+```
+
+### 4. Document Everything
+
+```
+Use OpenAPI 3.0 for complete API documentation
+Include request/response examples
+Document error responses
+```
+
+## Troubleshooting
+
+### Generated API not RESTful
+
+- Verify resource names are plural nouns
+- Check HTTP methods match CRUD operations
+- Ensure proper use of nested resources
+
+### Client code doesn't compile
+
+- Verify OpenAPI spec is valid
+- Check target language compatibility
+- Ensure all types are defined
+
+### Mock server not working
+
+- Check port is not already in use
+- Verify spec format is correct
+- Ensure framework dependencies are installed
+
 ## Related Tools
 
 - [DB Schema Designer](DB-Schema-Designer) - Database design
 - [Doc Generator](Doc-Generator) - API documentation
 - [Test Generator](Test-Generator) - API tests
+- [Smart Reviewer](Smart-Reviewer) - Code quality
+
+## See Also
+
+- [Quick Start Guide](Quick-Start)
+- [Orchestrator](Orchestrator)
+- [Usage Guide](https://github.com/j0KZ/mcp-agents/blob/main/USAGE_GUIDE.md)
+- [Full Documentation](Home)
 
 ---
 
-**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues)
+**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) or check the [Troubleshooting Guide](Troubleshooting)

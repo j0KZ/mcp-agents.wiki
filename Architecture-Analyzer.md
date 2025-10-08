@@ -30,7 +30,7 @@ npx @j0kz/mcp-agents@latest
 
 **Claude Code:**
 ```bash
-claude mcp add architecture-analyzer "npx @j0kz/architecture-analyzer-mcp" --scope user
+claude mcp add architecture-analyzer "npx @j0kz/architecture-analyzer-mcp@latest" --scope user
 ```
 
 **Cursor/Windsurf:** Add to `mcp_config.json`:
@@ -39,7 +39,7 @@ claude mcp add architecture-analyzer "npx @j0kz/architecture-analyzer-mcp" --sco
   "mcpServers": {
     "architecture-analyzer": {
       "command": "npx",
-      "args": ["@j0kz/architecture-analyzer-mcp"]
+      "args": ["-y", "@j0kz/architecture-analyzer-mcp@latest"]
     }
   }
 }

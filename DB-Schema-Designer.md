@@ -28,7 +28,60 @@ npx @j0kz/mcp-agents@latest
 ### Install Only DB Schema Designer
 **Claude Code:**
 ```bash
-claude mcp add db-schema "npx @j0kz/db-schema-mcp" --scope user
+claude mcp add db-schema "npx @j0kz/db-schema-mcp@latest" --scope user
+```
+
+**Cursor/Windsurf:** Add to `mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "db-schema": {
+      "command": "npx",
+      "args": ["-y", "@j0kz/db-schema-mcp@latest"]
+    }
+  }
+}
+```
+
+## Usage Examples
+
+### Design Schema from Requirements
+
+```
+You: "Design a database schema for a blog with users, posts, comments, and tags"
+AI: Created PostgreSQL schema with:
+    - users table (id, email, password_hash, created_at)
+    - posts table (id, user_id, title, content, published_at)
+    - comments table (id, post_id, user_id, content)
+    - tags table with many-to-many relationship...
+```
+
+### Generate Migration Files
+
+```
+You: "Generate migration for this schema"
+AI: Created up/down migrations:
+    - 001_create_users.sql
+    - 002_create_posts.sql
+    - 003_add_indexes.sql...
+```
+
+### Create ER Diagram
+
+```
+You: "Generate ER diagram in Mermaid format"
+AI: [Shows Mermaid diagram] Users --< Posts --< Comments,
+    Posts >--< Tags (many-to-many)...
+```
+
+### Optimize Indexes
+
+```
+You: "What indexes should I add?"
+AI: Recommended indexes:
+    - posts(user_id) - foreign key
+    - posts(published_at) - frequently filtered
+    - users(email) - unique + lookups...
 ```
 
 ## API Reference
@@ -167,12 +220,113 @@ db.users.createIndex({ email: 1 }, { unique: true });
 - Must be in 3NF
 - Every determinant is a candidate key
 
+## Best Practices
+
+### 1. Start with Normalization
+
+```
+Always design to at least 3NF:
+"Design schema in 3NF for a customer orders system"
+```
+
+### 2. Use Proper Data Types
+
+```
+- Use TIMESTAMP for dates
+- Use VARCHAR with appropriate limits
+- Use ENUM for fixed value sets
+- Use UUID for distributed systems
+```
+
+### 3. Add Indexes Strategically
+
+```
+Index foreign keys, frequently queried columns:
+"Optimize indexes for this schema"
+```
+
+### 4. Include Audit Columns
+
+```
+Always add: created_at, updated_at, deleted_at (soft deletes)
+```
+
+### 5. Document Relationships
+
+```
+Use ER diagrams to visualize:
+"Create ER diagram showing all relationships"
+```
+
+## Common Use Cases
+
+### E-commerce Schema
+
+```
+Design schema with: products, categories, orders, customers,
+inventory, payments, shipping
+```
+
+### SaaS Multi-Tenant
+
+```
+Design schema with tenant isolation:
+- Shared schema with tenant_id
+- Separate schemas per tenant
+- Separate databases per tenant
+```
+
+### Social Media Platform
+
+```
+Design schema with: users, posts, comments, likes, follows,
+messages, notifications
+```
+
+## Troubleshooting
+
+### Schema not normalized
+
+- Run `normalize_schema` tool
+- Check for repeating groups
+- Verify no partial dependencies
+- Ensure no transitive dependencies
+
+### Poor query performance
+
+- Add indexes on foreign keys
+- Index frequently filtered columns
+- Consider denormalization for read-heavy tables
+- Use `optimize_indexes` tool
+
+### Migration errors
+
+- Check foreign key constraints
+- Verify data type compatibility
+- Ensure proper column order
+- Test migrations on dev environment first
+
+### ER diagram too complex
+
+- Focus on specific subsystems
+- Group related tables
+- Use simplified notation
+- Generate multiple diagrams for different views
+
 ## Related Tools
 
 - [API Designer](API-Designer) - API design
 - [Doc Generator](Doc-Generator) - Documentation
 - [Architecture Analyzer](Architecture-Analyzer) - System architecture
+- [Smart Reviewer](Smart-Reviewer) - Code quality
+
+## See Also
+
+- [Quick Start Guide](Quick-Start)
+- [Orchestrator](Orchestrator)
+- [Usage Guide](https://github.com/j0KZ/mcp-agents/blob/main/USAGE_GUIDE.md)
+- [Full Documentation](Home)
 
 ---
 
-**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues)
+**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) or check the [Troubleshooting Guide](Troubleshooting)

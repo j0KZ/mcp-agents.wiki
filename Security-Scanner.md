@@ -30,7 +30,7 @@ npx @j0kz/mcp-agents@latest
 
 **Claude Code:**
 ```bash
-claude mcp add security-scanner "npx @j0kz/security-scanner-mcp" --scope user
+claude mcp add security-scanner "npx @j0kz/security-scanner-mcp@latest" --scope user
 ```
 
 **Cursor/Windsurf:** Add to `mcp_config.json`:
@@ -39,7 +39,7 @@ claude mcp add security-scanner "npx @j0kz/security-scanner-mcp" --scope user
   "mcpServers": {
     "security-scanner": {
       "command": "npx",
-      "args": ["@j0kz/security-scanner-mcp"]
+      "args": ["-y", "@j0kz/security-scanner-mcp@latest"]
     }
   }
 }

@@ -30,7 +30,7 @@ npx @j0kz/mcp-agents@latest
 
 **Claude Code:**
 ```bash
-claude mcp add refactor-assistant "npx @j0kz/refactor-assistant-mcp" --scope user
+claude mcp add refactor-assistant "npx @j0kz/refactor-assistant-mcp@latest" --scope user
 ```
 
 **Cursor/Windsurf:** Add to `mcp_config.json`:
@@ -39,7 +39,7 @@ claude mcp add refactor-assistant "npx @j0kz/refactor-assistant-mcp" --scope use
   "mcpServers": {
     "refactor-assistant": {
       "command": "npx",
-      "args": ["@j0kz/refactor-assistant-mcp"]
+      "args": ["-y", "@j0kz/refactor-assistant-mcp@latest"]
     }
   }
 }

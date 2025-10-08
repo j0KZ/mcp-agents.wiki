@@ -2,6 +2,8 @@
 
 Thank you for your interest in contributing to MCP Agent Toolkit! This guide will help you get started.
 
+Please note that this project follows our [Code of Conduct](https://github.com/j0KZ/mcp-agents/blob/main/CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
+
 ## 🤝 Ways to Contribute
 
 - 🐛 Report bugs
@@ -14,11 +16,25 @@ Thank you for your interest in contributing to MCP Agent Toolkit! This guide wil
 
 ## 🚀 Quick Start
 
+### Prerequisites
+
+Before you begin, ensure you have the following installed:
+- **Node.js**: v18.x or higher
+- **npm**: v8.x or higher
+- **Git**: Latest version
+
+Check your versions:
+```bash
+node --version  # Should be v18 or higher
+npm --version   # Should be v8 or higher
+git --version
+```
+
 ### 1. Fork and Clone
 
 ```bash
 # Fork the repository on GitHub, then:
-git clone https://github.com/j0KZ/mcp-agents.git
+git clone https://github.com/YOUR-USERNAME/mcp-agents.git
 cd mcp-agents
 npm install
 ```
