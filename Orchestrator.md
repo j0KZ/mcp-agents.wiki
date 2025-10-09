@@ -3,125 +3,166 @@
 Chain multiple MCP tools into powerful automated workflows.
 
 [![npm version](https://img.shields.io/npm/v/@j0kz/orchestrator-mcp)](https://www.npmjs.com/package/@j0kz/orchestrator-mcp)
-[![Version](https://img.shields.io/badge/version-1.0.35-blue.svg)](https://github.com/j0KZ/mcp-agents/blob/main/CHANGELOG.md)
 
 ## Overview
 
-Orchestrator MCP enables you to chain multiple MCP tools into automated workflows, run pre-built workflows (pre-commit, pre-merge, quality-audit), and create custom multi-tool sequences for your development process.
+Orchestrator enables you to chain multiple MCP tools into automated workflows, run pre-built workflows (pre-commit, pre-merge, quality-audit), and create custom multi-tool sequences.
 
-## Key Features
+**Key Features:**
+- Pre-built workflows - Ready-to-use pre-commit, pre-merge, quality-audit
+- Custom sequences - Chain any MCP tools in any order
+- Dependency management - Define step dependencies with `dependsOn`
+- Performance - Saves 25-55 seconds per commit, 2.5-5 minutes per PR
+- Error handling - Graceful failure handling and rollback
 
-- **Pre-Built Workflows** - Ready-to-use pre-commit, pre-merge, quality-audit workflows
-- **Custom Sequences** - Chain any MCP tools in any order
-- **Dependency Management** - Define step dependencies with `dependsOn`
-- **Performance** - Saves 25-55 seconds per commit, 2.5-5 minutes per PR
-- **Error Handling** - Graceful failure handling and rollback
-- **Git Hook Integration** - Integrate with Husky or other git hooks
+---
 
-## Installation
+## 💡 How to Use
 
-### Quick Install (All Tools)
-```bash
-npx @j0kz/mcp-agents@latest
+Just ask naturally in your editor - works in **English and Spanish**:
+
+### Run Pre-Commit Workflow (English / Español)
+```
+"Run pre-commit workflow on my staged files"
+"Ejecutar workflow pre-commit en mis archivos en staging"
 ```
 
-### Install Only Orchestrator
+### What You Get
+```typescript
+✓ Pre-Commit Workflow Complete:
 
-**Claude Code:**
-```bash
-claude mcp add orchestrator "npx @j0kz/orchestrator-mcp@latest" --scope user
+⏱️  Duration: 3.2s (saved 45s vs running separately)
+
+✅ Step 1: Code Review (1.8s)
+   - Reviewed 3 files
+   - 2 warnings, 0 critical issues
+   - Complexity: Good (avg 35)
+
+✅ Step 2: Security Scan (1.4s)
+   - Scanned 3 files
+   - 0 vulnerabilities found
+   - No hardcoded secrets
+
+📊 Summary:
+   ✅ All checks passed
+   🚀 Safe to commit
 ```
 
-**Cursor/Windsurf:** Add to `mcp_config.json`:
-```json
-{
-  "mcpServers": {
-    "orchestrator": {
-      "command": "npx",
-      "args": ["-y", "@j0kz/orchestrator-mcp@latest"]
-    }
-  }
-}
-```
-
-## Pre-Built Workflows
-
-### 1. Pre-Commit Workflow
-
-Fast local checks before every commit (2-5 seconds).
-
-**Steps:**
-- Code review (moderate severity)
-- Security scan
-
-**Usage:**
-```
-"Run pre-commit workflow on auth.ts"
-```
-
-### 2. Pre-Merge Workflow
-
-Comprehensive PR validation before merging (10-30 seconds).
-
-**Steps:**
-- Batch code review (strict)
-- Architecture analysis (circular dependency detection)
-- Security audit (project-wide)
-- Test coverage check (70% target)
-
-**Usage:**
+### Run Pre-Merge Workflow (English / Español)
 ```
 "Run pre-merge workflow for this PR"
+"Ejecutar workflow pre-merge para este PR"
 ```
 
-### 3. Quality-Audit Workflow
+### What You Get
+```typescript
+✓ Pre-Merge Workflow Complete:
 
-Deep analysis and reporting (30-60 seconds).
+⏱️  Duration: 28.5s (saved 4.2 min vs running separately)
 
-**Steps:**
-- Security report generation
-- Architecture analysis with dependency graph
-- Documentation generation
+✅ Step 1: Batch Code Review (12.3s)
+   - Reviewed 15 files
+   - Quality score: 85/100
+   - 5 suggestions for improvement
 
-**Usage:**
+✅ Step 2: Architecture Analysis (8.1s)
+   - 0 circular dependencies
+   - 0 layer violations
+   - Coupling: Low (0.32)
+
+✅ Step 3: Security Audit (5.8s)
+   - 0 critical vulnerabilities
+   - 2 medium severity issues
+   - Dependencies: All up-to-date
+
+✅ Step 4: Test Coverage Check (2.3s)
+   - Coverage: 87% (target: 70%)
+   - 366 tests passing
+
+📊 Summary:
+   ✅ PR approved
+   ⚠️  2 medium security issues to address
+   🚀 Ready to merge
+```
+
+### Run Quality Audit (English / Español)
 ```
 "Run quality audit on the entire project"
+"Ejecutar auditoría de calidad en todo el proyecto"
 ```
 
-## API Reference
+### What You Get
+```typescript
+✓ Quality Audit Complete:
 
-### Tool: `run_workflow`
+⏱️  Duration: 45.7s
 
+✅ Step 1: Security Report (18.2s)
+   - Generated comprehensive security report
+   - Files scanned: 47
+   - Total findings: 8 (0 critical, 3 high, 5 medium)
+
+✅ Step 2: Architecture Analysis (15.4s)
+   - Generated dependency graph
+   - Detected 1 circular dependency
+   - Overall architecture: Good
+
+✅ Step 3: Documentation Generation (12.1s)
+   - Generated README.md
+   - Generated API docs (47 functions)
+   - Generated CHANGELOG.md
+
+📊 Summary:
+   📄 Reports generated in ./reports/
+   📈 Architecture score: 82/100
+   📚 Documentation: Complete
+```
+
+### Create Custom Workflow (English / Español)
+```
+"Create a workflow that reviews code, generates tests, then creates docs"
+"Crear un workflow que revise código, genere pruebas y luego cree documentación"
+```
+
+### What You Get
+```typescript
+✓ Custom Workflow Executed:
+
+✅ Step 1: Review Code (2.1s)
+   - Identified 3 untested functions
+
+✅ Step 2: Generate Tests (3.4s) [depends on Step 1]
+   - Generated tests for 3 functions
+   - 18 test cases created
+   - Coverage: 92%
+
+✅ Step 3: Generate Docs (1.8s)
+   - Added JSDoc to 3 functions
+   - Updated API documentation
+
+📊 Summary:
+   ✅ Code reviewed → Tests generated → Docs created
+   ⏱️  Total time: 7.3s
+   🎯 All steps completed successfully
+```
+
+---
+
+## 🔧 Available Tools
+
+### `run_workflow`
 Execute a pre-built workflow.
 
 **Parameters:**
-- `workflow` (required): `'pre-commit' | 'pre-merge' | 'quality-audit'`
-- `files` (required): Array of file paths
-- `projectPath` (optional): Project root path (default: `'.'`)
+- `workflow` (required) - `'pre-commit'` | `'pre-merge'` | `'quality-audit'`
+- `files` (required) - Array of file paths
+- `projectPath` (optional) - Project root path (default: `'.'`)
 
-**Returns:**
-```typescript
-{
-  workflow: string;
-  success: boolean;
-  duration: number;
-  steps: Array<{
-    name: string;
-    success: boolean;
-    duration: number;
-    data?: any;
-    error?: string;
-  }>;
-  errors: string[];
-}
-```
-
-### Tool: `run_sequence`
-
+### `run_sequence`
 Execute a custom sequence of MCP tools.
 
 **Parameters:**
-- `steps` (required): Array of workflow steps
+- `steps` (required) - Array of workflow steps
 
 **Step Schema:**
 ```typescript
@@ -134,166 +175,52 @@ Execute a custom sequence of MCP tools.
 }
 ```
 
-### Tool: `list_workflows`
-
+### `list_workflows`
 List all available workflows with metadata.
 
 **Parameters:** None
 
-**Returns:**
-```typescript
-{
-  workflows: Array<{
-    id: string;
-    name: string;
-    description: string;
-    steps: number;
-  }>;
-}
+---
+
+## 💡 Best Practices
+
+### Use Pre-Built Workflows First
+```
+"Run pre-commit on my staged files before every commit"
+"Ejecutar pre-commit en mis archivos antes de cada commit"
 ```
 
-## Custom Workflow Example
-
-### Review → Refactor → Test → Document
-
-```typescript
-{
-  "steps": [
-    {
-      "name": "review",
-      "mcp": "smart-reviewer",
-      "tool": "review_file",
-      "params": {
-        "filePath": "src/auth.ts",
-        "config": { "severity": "strict" }
-      }
-    },
-    {
-      "name": "refactor",
-      "mcp": "refactor-assistant",
-      "tool": "suggest_refactorings",
-      "params": { "code": "..." },
-      "dependsOn": ["review"]
-    },
-    {
-      "name": "generate-tests",
-      "mcp": "test-generator",
-      "tool": "generate_tests",
-      "params": { "sourceFile": "src/auth.ts" },
-      "dependsOn": ["refactor"]
-    },
-    {
-      "name": "generate-docs",
-      "mcp": "doc-generator",
-      "tool": "generate_jsdoc",
-      "params": { "filePath": "src/auth.ts" }
-    }
-  ]
-}
+### Build Custom Workflows Incrementally
+```
+"Start with review + scan, then add tests"
+"Comenzar con revisión + escaneo, luego agregar pruebas"
 ```
 
-## Available MCPs
-
-| MCP | Tools | Purpose |
-|-----|-------|---------|
-| `smart-reviewer` | `review_file`, `batch_review` | Code quality |
-| `security-scanner` | `scan_file`, `scan_project` | Security |
-| `test-generator` | `generate_tests`, `batch_generate` | Testing |
-| `architecture-analyzer` | `analyze_architecture` | Architecture |
-| `refactor-assistant` | `suggest_refactorings` | Refactoring |
-| `doc-generator` | `generate_jsdoc`, `generate_full_docs` | Documentation |
-| `api-designer` | `generate_openapi` | API design |
-| `db-schema` | `design_schema` | Database |
-
-## Git Hook Integration
-
-### Husky Setup
-
-```bash
-npm install --save-dev husky
-npx husky install
-npx husky add .husky/pre-commit "npx orchestrator-cli pre-commit"
+### Define Clear Dependencies
 ```
-
-### Pre-Commit Hook
-
-```bash
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
-
-STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
-echo "$STAGED_FILES" | npx run-orchestrator-workflow pre-commit
+"Make sure tests run after refactoring completes"
+"Asegurar que las pruebas se ejecuten después de refactorizar"
 ```
-
-## Performance Benefits
-
-- **Pre-commit**: 25-55 seconds saved vs running MCPs separately
-- **Pre-merge**: 2.5-5 minutes saved per PR
-- **Quality-audit**: Parallel execution reduces total time by 40%
-
-## Best Practices
-
-### 1. Use Pre-Built Workflows
-
-```
-Start with standard workflows:
-"Run pre-commit on my staged files"
-```
-
-### 2. Build Custom Workflows Incrementally
-
-```
-Start simple, add complexity:
-1. Review + Scan
-2. Review + Scan + Test
-3. Review + Scan + Test + Docs
-```
-
-### 3. Define Clear Dependencies
-
-```
-Ensure proper ordering:
-- Review before refactor
-- Refactor before tests
-- Tests before deploy
-```
-
-### 4. Handle Errors Gracefully
-
-```
-Plan for failures:
-- Continue on low-severity issues
-- Stop on critical failures
-- Provide clear error messages
-```
-
-## Troubleshooting
-
-### MCP Not Installed
-
-Install required MCPs:
-```bash
-npx @j0kz/mcp-agents@latest
-```
-
-### Workflow Timeout
-
-Increase timeout or reduce scope:
-- Scan fewer files
-- Lower coverage targets
-- Skip non-critical steps
-
-### Circular Dependency
-
-Check `dependsOn` fields - steps cannot depend on each other circularly.
-
-## Related Tools
-
-- [Smart Reviewer](Smart-Reviewer) - Code review
-- [Security Scanner](Security-Scanner) - Security scanning
-- [Test Generator](Test-Generator) - Test generation
-- [Architecture Analyzer](Architecture-Analyzer) - Architecture analysis
 
 ---
 
-**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues)
+## 🔗 Related Tools
+
+Combine with other tools for powerful workflows:
+
+- **[Smart Reviewer](Smart-Reviewer)** - Code review step in workflows
+- **[Security Scanner](Security-Scanner)** - Security scanning in workflows
+- **[Test Generator](Test-Generator)** - Test generation in workflows
+- **[Architecture Analyzer](Architecture-Analyzer)** - Architecture checks in workflows
+
+---
+
+## 📚 Learn More
+
+- [Quick Start Guide](Quick-Start) - Get started in 5 minutes
+- [Troubleshooting](Troubleshooting) - Common issues
+- [Full Documentation](Home) - All tools
+
+---
+
+**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) | [View documentation](Home)

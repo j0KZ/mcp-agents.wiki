@@ -3,287 +3,263 @@
 Design REST and GraphQL APIs with OpenAPI generation.
 
 [![npm version](https://img.shields.io/npm/v/@j0kz/api-designer-mcp)](https://www.npmjs.com/package/@j0kz/api-designer-mcp)
-[![Version](https://img.shields.io/badge/version-1.0.35-blue.svg)](https://github.com/j0KZ/mcp-agents/blob/main/CHANGELOG.md)
 
 ## Overview
 
-API Designer helps you design REST and GraphQL APIs following best practices, generate OpenAPI 3.0 specifications, create API client code, and validate API designs against industry standards.
-
-## Key Features
-
-- **API Design** - Create REST and GraphQL APIs from requirements
-- **OpenAPI Generation** - Auto-generate Swagger/OpenAPI specs
-- **Best Practices** - RESTful conventions, versioning, error handling
-- **Design Review** - Check API consistency and completeness
-- **Client Generation** - Generate client code in multiple languages
-- **Mock Server** - Create mock servers for testing
-
-## Installation
-
-### Quick Install (All Tools)
-```bash
-npx @j0kz/mcp-agents@latest
-```
-
-### Install Only API Designer
-**Claude Code:**
-```bash
-claude mcp add api-designer "npx @j0kz/api-designer-mcp@latest" --scope user
-```
-
-**Cursor/Windsurf:** Add to `mcp_config.json`:
-```json
-{
-  "mcpServers": {
-    "api-designer": {
-      "command": "npx",
-      "args": ["-y", "@j0kz/api-designer-mcp@latest"]
-    }
-  }
-}
-```
-
-## Usage Examples
-
-### Design a REST API
-
-```
-You: "Design a REST API for a blog with users, posts, and comments"
-AI: *Creates OpenAPI spec* Generated complete API with endpoints:
-    - GET/POST /users, GET/PUT/DELETE /users/{id}
-    - GET/POST /posts, GET/PUT/DELETE /posts/{id}
-    - GET/POST /posts/{postId}/comments...
-```
-
-### Generate Client Code
-
-```
-You: "Generate TypeScript client for this API"
-AI: Created TypeScript SDK with full type definitions, axios integration,
-    error handling, and async/await support...
-```
-
-### Create GraphQL Schema
-
-```
-You: "Design a GraphQL schema for an e-commerce platform"
-AI: Generated schema with: Product, Category, Order, User types,
-    queries, mutations, and subscriptions...
-```
-
-### Validate API Design
-
-```
-You: "Check if this API follows REST best practices"
-AI: Found 3 issues: Missing versioning, inconsistent naming (camelCase vs
-    snake_case), pagination not implemented...
-```
-
-## API Reference
-
-### Tool: `generate_openapi`
-
-Generate OpenAPI 3.0 specification from API configuration.
-
-**Parameters:**
-- `config` (required): API design configuration
-  - `name`: API name
-  - `version`: API version (e.g., "1.0.0")
-  - `description`: API description
-  - `style`: `'REST' | 'GraphQL' | 'gRPC' | 'WebSocket'`
-  - `baseUrl`: Base URL
-  - `resources`: Resource names array
-  - `auth`: Authentication configuration
-  - `conventions`: Naming and versioning conventions
-- `endpoints` (optional): Custom REST endpoints
-
-### Tool: `design_rest_api`
-
-Design RESTful API endpoints following best practices.
-
-**Parameters:**
-- `resources` (required): Resource names to generate endpoints for
-- `config` (required): API configuration
-
-### Tool: `create_graphql_schema`
-
-Create GraphQL schema with types, queries, mutations, and subscriptions.
-
-**Parameters:**
-- `config` (required): API configuration
-- `customTypes` (optional): Custom GraphQL type definitions
-
-### Tool: `generate_client`
-
-Generate API client code in various languages.
-
-**Parameters:**
-- `spec` (required): OpenAPI specification or GraphQL schema
-- `options` (required): Client generation options
-  - `language`: Target language (TypeScript, Python, Java, etc.)
-  - `outputFormat`: HTTP client library
-  - `includeTypes`: Include type definitions
-  - `includeTests`: Generate test files
-  - `asyncStyle`: Async programming style
-
-### Tool: `validate_api`
-
-Validate API design against best practices and standards.
-
-**Parameters:**
-- `spec` (required): OpenAPI specification or GraphQL schema
-
-### Tool: `generate_mock_server`
-
-Generate mock server code for testing and development.
-
-**Parameters:**
-- `spec` (required): OpenAPI specification
-- `config` (optional): Mock server configuration
-  - `framework`: Web framework to use
-  - `port`: Server port
-  - `dataGeneration`: Mock data generation method
-  - `includeCORS`: Enable CORS middleware
-  - `responseDelay`: Artificial delay
-
-## REST API Design
-
-### Resource-Based Endpoints
-
-```
-GET    /users              # List users
-POST   /users              # Create user
-GET    /users/{id}         # Get user
-PUT    /users/{id}         # Update user
-DELETE /users/{id}         # Delete user
-```
-
-### Nested Resources
-
-```
-GET    /users/{id}/posts           # Get user's posts
-POST   /users/{id}/posts           # Create post for user
-GET    /users/{id}/posts/{postId}  # Get specific post
-```
-
-### Best Practices
-
-- Use plural nouns for resources
-- Use HTTP methods correctly (GET, POST, PUT, DELETE)
-- Version your API (`/v1/users`)
-- Use proper status codes
-- Implement pagination
-- Support filtering and sorting
-
-## GraphQL Schema Design
-
-### Type Definitions
-
-```graphql
-type User {
-  id: ID!
-  name: String!
-  email: String!
-  posts: [Post!]!
-}
-
-type Post {
-  id: ID!
-  title: String!
-  content: String!
-  author: User!
-}
-```
-
-### Queries
-
-```graphql
-type Query {
-  user(id: ID!): User
-  users(limit: Int, offset: Int): [User!]!
-  post(id: ID!): Post
-}
-```
-
-### Mutations
-
-```graphql
-type Mutation {
-  createUser(input: CreateUserInput!): User!
-  updateUser(id: ID!, input: UpdateUserInput!): User!
-  deleteUser(id: ID!): Boolean!
-}
-```
-
-## Best Practices
-
-### 1. Version Your API
-
-```
-Always include versioning:
-"/v1/users" or via headers "Accept: application/vnd.api.v1+json"
-```
-
-### 2. Use Proper HTTP Methods
-
-```
-GET - Read data
-POST - Create new resource
-PUT - Update entire resource
-PATCH - Update partial resource
-DELETE - Remove resource
-```
-
-### 3. Implement Pagination
-
-```
-GET /users?page=1&limit=20
-GET /users?offset=0&limit=20
-GET /users?cursor=abc123
-```
-
-### 4. Document Everything
-
-```
-Use OpenAPI 3.0 for complete API documentation
-Include request/response examples
-Document error responses
-```
-
-## Troubleshooting
-
-### Generated API not RESTful
-
-- Verify resource names are plural nouns
-- Check HTTP methods match CRUD operations
-- Ensure proper use of nested resources
-
-### Client code doesn't compile
-
-- Verify OpenAPI spec is valid
-- Check target language compatibility
-- Ensure all types are defined
-
-### Mock server not working
-
-- Check port is not already in use
-- Verify spec format is correct
-- Ensure framework dependencies are installed
-
-## Related Tools
-
-- [DB Schema Designer](DB-Schema-Designer) - Database design
-- [Doc Generator](Doc-Generator) - API documentation
-- [Test Generator](Test-Generator) - API tests
-- [Smart Reviewer](Smart-Reviewer) - Code quality
-
-## See Also
-
-- [Quick Start Guide](Quick-Start)
-- [Orchestrator](Orchestrator)
-- [Usage Guide](https://github.com/j0KZ/mcp-agents/blob/main/USAGE_GUIDE.md)
-- [Full Documentation](Home)
+API Designer helps you design REST and GraphQL APIs following best practices, generate OpenAPI 3.0 specifications, create API client code, and validate API designs.
+
+**Key Features:**
+- API design - Create REST and GraphQL APIs from requirements
+- OpenAPI generation - Auto-generate Swagger/OpenAPI specs
+- Best practices - RESTful conventions, versioning, error handling
+- Client generation - Generate client code in multiple languages
+- Mock server - Create mock servers for testing
 
 ---
 
-**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) or check the [Troubleshooting Guide](Troubleshooting)
+## 💡 How to Use
+
+Just ask naturally in your editor - works in **English and Spanish**:
+
+### Design a REST API (English / Español)
+```
+"Design a REST API for a blog with users, posts, and comments"
+"Diseñar una API REST para un blog con usuarios, posts y comentarios"
+```
+
+### What You Get
+```yaml
+✓ REST API Design Complete:
+
+📋 Generated Endpoints:
+
+Users:
+  GET    /v1/users              - List users (paginated)
+  POST   /v1/users              - Create user
+  GET    /v1/users/{id}         - Get user
+  PUT    /v1/users/{id}         - Update user
+  DELETE /v1/users/{id}         - Delete user
+
+Posts:
+  GET    /v1/posts              - List posts
+  POST   /v1/posts              - Create post
+  GET    /v1/posts/{id}         - Get post
+  PUT    /v1/posts/{id}         - Update post
+  DELETE /v1/posts/{id}         - Delete post
+  GET    /v1/posts/{id}/comments - Get post comments
+
+Comments:
+  GET    /v1/comments           - List comments
+  POST   /v1/comments           - Create comment
+  GET    /v1/comments/{id}      - Get comment
+  DELETE /v1/comments/{id}      - Delete comment
+
+✅ Features: Pagination, versioning, error handling
+📄 OpenAPI 3.0 spec generated
+```
+
+### Generate Client Code (English / Español)
+```
+"Generate TypeScript client for this API"
+"Generar cliente TypeScript para esta API"
+```
+
+### What You Get
+```typescript
+✓ TypeScript Client Generated:
+
+// Auto-generated API client
+import { ApiClient } from './api-client';
+
+const client = new ApiClient('https://api.example.com');
+
+// Full type safety
+const users = await client.users.list({ page: 1, limit: 20 });
+const user = await client.users.get('user-id');
+const newPost = await client.posts.create({
+  title: 'Hello World',
+  content: '...',
+  authorId: user.id
+});
+
+✅ Features:
+  - Full TypeScript types
+  - Async/await support
+  - Error handling
+  - Request/response validation
+  - Axios integration
+```
+
+### Create GraphQL Schema (English / Español)
+```
+"Design a GraphQL schema for an e-commerce platform"
+"Diseñar un esquema GraphQL para una plataforma de comercio electrónico"
+```
+
+### What You Get
+```graphql
+✓ GraphQL Schema Generated:
+
+type Product {
+  id: ID!
+  name: String!
+  description: String
+  price: Float!
+  category: Category!
+  inventory: Int!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  products: [Product!]!
+}
+
+type Order {
+  id: ID!
+  user: User!
+  products: [Product!]!
+  total: Float!
+  status: OrderStatus!
+}
+
+type Query {
+  product(id: ID!): Product
+  products(category: ID, limit: Int): [Product!]!
+  order(id: ID!): Order
+  userOrders(userId: ID!): [Order!]!
+}
+
+type Mutation {
+  createOrder(input: CreateOrderInput!): Order!
+  updateOrderStatus(id: ID!, status: OrderStatus!): Order!
+}
+```
+
+### Validate API Design (English / Español)
+```
+"Check if this API follows REST best practices"
+"Verificar si esta API sigue las mejores prácticas REST"
+```
+
+### What You Get
+```typescript
+⚠️  API Design Validation Results:
+
+❌ Issues Found (3):
+
+1. CRITICAL - Missing Versioning
+   Endpoints should include version: /v1/users
+   Impact: Breaking changes will affect clients
+
+2. HIGH - Inconsistent Naming
+   Found mixed casing: camelCase and snake_case
+   Recommendation: Use consistent camelCase
+
+3. MEDIUM - Pagination Not Implemented
+   List endpoints should support pagination
+   Add: ?page=1&limit=20
+
+✅ Good Practices Found:
+  - Proper HTTP methods (GET, POST, PUT, DELETE)
+  - Resource-based endpoints
+  - Status codes properly defined
+  - Authentication configured
+```
+
+---
+
+## 🔧 Available Tools
+
+### `generate_openapi`
+Generate OpenAPI 3.0 specification from API configuration.
+
+**Parameters:**
+- `config` (required) - API design configuration
+  - `name` - API name
+  - `version` - API version
+  - `style` - `'REST'` | `'GraphQL'` | `'gRPC'` | `'WebSocket'`
+  - `resources` - Resource names array
+  - `auth` - Authentication configuration
+- `endpoints` (optional) - Custom REST endpoints
+
+### `design_rest_api`
+Design RESTful API endpoints following best practices.
+
+**Parameters:**
+- `resources` (required) - Resource names to generate endpoints for
+- `config` (required) - API configuration
+
+### `create_graphql_schema`
+Create GraphQL schema with types, queries, mutations.
+
+**Parameters:**
+- `config` (required) - API configuration
+- `customTypes` (optional) - Custom GraphQL type definitions
+
+### `generate_client`
+Generate API client code in various languages.
+
+**Parameters:**
+- `spec` (required) - OpenAPI specification or GraphQL schema
+- `options` (required) - Client generation options
+  - `language` - Target language (TypeScript, Python, Java, etc.)
+  - `outputFormat` - HTTP client library
+  - `includeTypes` - Include type definitions
+
+### `validate_api`
+Validate API design against best practices.
+
+**Parameters:**
+- `spec` (required) - OpenAPI specification or GraphQL schema
+
+### `generate_mock_server`
+Generate mock server code for testing.
+
+**Parameters:**
+- `spec` (required) - OpenAPI specification
+- `config` (optional) - Mock server configuration
+
+---
+
+## 💡 Best Practices
+
+### Always Version Your API
+```
+"Design API with versioning: /v1/users"
+"Diseñar API con versionado: /v1/users"
+```
+
+### Implement Pagination
+```
+"Add pagination support to all list endpoints"
+"Agregar soporte de paginación a todos los endpoints de listado"
+```
+
+### Document Everything
+```
+"Generate OpenAPI spec with examples for all endpoints"
+"Generar especificación OpenAPI con ejemplos para todos los endpoints"
+```
+
+---
+
+## 🔗 Related Tools
+
+Combine with other tools for powerful workflows:
+
+- **[DB Schema Designer](DB-Schema-Designer)** - Design database schema matching API
+- **[Doc Generator](Doc-Generator)** - Generate API documentation
+- **[Test Generator](Test-Generator)** - Generate API endpoint tests
+
+---
+
+## 📚 Learn More
+
+- [Quick Start Guide](Quick-Start) - Get started in 5 minutes
+- [Troubleshooting](Troubleshooting) - Common issues
+- [Full Documentation](Home) - All tools
+
+---
+
+**Need help?** [Open an issue](https://github.com/j0KZ/mcp-agents/issues) | [View documentation](Home)
