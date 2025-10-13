@@ -9,11 +9,52 @@ Chain multiple MCP tools into powerful automated workflows.
 Orchestrator enables you to chain multiple MCP tools into automated workflows, run pre-built workflows (pre-commit, pre-merge, quality-audit), and create custom multi-tool sequences.
 
 **Key Features:**
+- **🎯 Smart Ambiguity Detection** - Clarifies vague requests with focus areas
+- **🌍 Bilingual Support** - Works in English and Spanish
 - Pre-built workflows - Ready-to-use pre-commit, pre-merge, quality-audit
 - Custom sequences - Chain any MCP tools in any order
 - Dependency management - Define step dependencies with `dependsOn`
 - Performance - Saves 25-55 seconds per commit, 2.5-5 minutes per PR
 - Error handling - Graceful failure handling and rollback
+
+### NEW: Ambiguity Detection
+
+When your request is vague, the orchestrator asks for clarification:
+
+**English Example:**
+```
+You: "review my code"
+
+Orchestrator: "What would you like me to focus on?"
+  a) Security Analysis - Fast security scan (pre-commit workflow)
+  b) Code Quality - Review with complexity & tests (pre-merge workflow)
+  c) Performance - Architecture analysis (quality-audit workflow)
+  d) Everything - Complete analysis
+
+You: "b"
+
+Orchestrator: [Executes pre-merge workflow with quality focus]
+```
+
+**Spanish Example:**
+```
+Usuario: "revisar mi código"
+
+Orchestrador: "¿En qué te gustaría que me enfocara?"
+  a) Análisis de Seguridad - Escaneo rápido (flujo pre-commit)
+  b) Calidad de Código - Revisión con complejidad (flujo pre-merge)
+  c) Rendimiento - Análisis de arquitectura (flujo quality-audit)
+  d) Todo - Análisis completo
+
+Usuario: "b"
+
+Orchestrador: [Ejecuta flujo pre-merge con enfoque en calidad]
+```
+
+**Benefits:**
+- ✅ 3x faster execution with targeted workflows
+- ✅ Natural conversational UX
+- ✅ Works in English and Spanish
 
 ---
 
@@ -154,9 +195,19 @@ Just ask naturally in your editor - works in **English and Spanish**:
 Execute a pre-built workflow.
 
 **Parameters:**
-- `workflow` (required) - `'pre-commit'` | `'pre-merge'` | `'quality-audit'`
+- `workflow` (optional) - `'pre-commit'` | `'pre-merge'` | `'quality-audit'`
+- `focus` (optional) - `'security'` | `'quality'` | `'performance'` | `'comprehensive'`
 - `files` (required) - Array of file paths
 - `projectPath` (optional) - Project root path (default: `'.'`)
+- `language` (optional) - `'en'` | `'es'` - Response language (auto-detected if not specified)
+
+**Note:** Either `workflow` or `focus` must be provided. If neither is provided, the orchestrator will ask for clarification.
+
+**Focus Areas Map to Workflows:**
+- `security` → pre-commit workflow
+- `quality` → pre-merge workflow
+- `performance` → quality-audit workflow
+- `comprehensive` → pre-merge workflow
 
 ### `run_sequence`
 Execute a custom sequence of MCP tools.
