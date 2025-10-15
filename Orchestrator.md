@@ -118,7 +118,7 @@ Just ask naturally in your editor - works in **English and Spanish**:
 
 ✅ Step 4: Test Coverage Check (2.3s)
    - Coverage: 87% (target: 70%)
-   - 366 tests passing
+   - 599 tests passing
 
 📊 Summary:
    ✅ PR approved
