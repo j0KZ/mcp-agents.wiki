@@ -5,7 +5,7 @@
 🌍 **Multi-language Support**: Works in English and Spanish | Funciona en inglés y español
 
 [![npm](https://img.shields.io/npm/v/@j0kz/mcp-agents.svg)](https://www.npmjs.com/package/@j0kz/mcp-agents)
-[![Tests](https://img.shields.io/badge/tests-588_passing-success.svg)](https://github.com/j0KZ/mcp-agents/actions)
+[![Tests](https://img.shields.io/badge/tests-599_passing-success.svg)](https://github.com/j0KZ/mcp-agents/actions)
 [![Coverage](https://codecov.io/gh/j0KZ/mcp-agents/branch/main/graph/badge.svg)](https://codecov.io/gh/j0KZ/mcp-agents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
