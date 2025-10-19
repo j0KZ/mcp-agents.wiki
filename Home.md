@@ -1,118 +1,92 @@
-# MCP Agent Toolkit Wiki
+# Welcome to the MCP Agent Toolkit Wiki
 
-**Enterprise-grade AI development tools for Claude, Cursor, Windsurf, Qoder & all MCP-compatible editors**
+The MCP Agent Toolkit is a comprehensive suite of AI-powered development tools designed to enhance your coding workflow with Claude, Cursor, Windsurf, and other MCP-compatible editors.
 
-🌍 **Multi-language Support**: Works in English and Spanish | Funciona en inglés y español
+## 🚀 Quick Links
 
-[![npm](https://img.shields.io/npm/v/@j0kz/mcp-agents.svg)](https://www.npmjs.com/package/@j0kz/mcp-agents)
-[![Tests](https://img.shields.io/badge/tests-599_passing-success.svg)](https://github.com/j0KZ/mcp-agents/actions)
-[![Coverage](https://codecov.io/gh/j0KZ/mcp-agents/branch/main/graph/badge.svg)](https://codecov.io/gh/j0KZ/mcp-agents)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+- [**Getting Started**](Getting-Started) - Installation and setup guide
+- [**Claude Skills**](Claude-Skills) - 10 production-ready skills (optimized)
+- [**Tool Documentation**](Tools) - Detailed docs for each MCP tool
+- [**Examples**](Examples) - Real-world usage examples
+- [**API Reference**](API-Reference) - Complete API documentation
+- [**Contributing**](Contributing) - How to contribute to the project
+- [**FAQ**](FAQ) - Frequently asked questions
 
-## 🚀 Get Started in 2 Minutes
+## 📦 Available Tools
 
-```bash
-npx @j0kz/mcp-agents@latest
-```
+| Tool | Description | Latest Version |
+|------|-------------|----------------|
+| [Smart Reviewer](Smart-Reviewer) | Automated code review and analysis | 1.0.36 |
+| [Test Generator](Test-Generator) | Comprehensive test suite generation | 1.0.36 |
+| [Architecture Analyzer](Architecture-Analyzer) | Dependency and structure analysis | 1.0.36 |
+| [Security Scanner](Security-Scanner) | Vulnerability detection and fixes | 1.0.36 |
+| [Refactor Assistant](Refactor-Assistant) | Intelligent code refactoring | 1.0.36 |
+| [API Designer](API-Designer) | REST/GraphQL API design tools | 1.0.36 |
+| [DB Schema](DB-Schema) | Database schema design and migration | 1.0.36 |
+| [Doc Generator](Doc-Generator) | Documentation generation suite | 1.0.36 |
+| [Orchestrator MCP](Orchestrator-MCP) | Workflow automation and chaining | 1.0.36 |
 
-**Then restart your editor and try:**
-```
-"Review my package.json"
-"Revisar mi package.json"
-```
+## 🎯 Key Features
 
-✅ See a detailed code quality report? **You're all set!** 🎉
+- **100% MCP Compatible** - Works with any MCP-enabled editor
+- **Zero Configuration** - One-line installation with automatic setup
+- **Enterprise Ready** - Production-tested with comprehensive error handling
+- **Modular Architecture** - Use individual tools or combine them
+- **High Performance** - 2.18x faster after optimization
+- **Secure by Default** - Built-in security scanning and validation
 
-**Need help?** → [Quick Start Guide](Quick-Start) | [Troubleshooting](Troubleshooting)
+## 📊 Project Statistics
 
----
+- **Total Packages**: 11 (9 tools + shared + installer)
+- **Test Coverage**: 75%+ across all packages
+- **Code Quality**: Score 88/100 (up from 66/100)
+- **Performance**: -36% complexity reduction
+- **Community**: 1000+ downloads per week
 
-## 🔧 9 Powerful Tools
+## 🔄 Recent Updates
 
-Just ask naturally in your editor - all commands work in **English and Spanish**:
+### Version 1.0.36 (Latest)
+- **Claude Skills Optimization**: 41% token reduction (5,468 tokens saved)
+- **16 Reference Files Created**: 8,915 lines of detailed guides (on-demand access)
+- **5 Skills Optimized**: git-pr-workflow, testing-patterns-vitest, documentation-generation, mcp-troubleshooting, release-publishing-workflow
+- **Architecture Pattern**: Main skills (quick reference) + reference files (detailed guides)
+- Fixed test generator absolute path import bug
+- Fixed smart reviewer import removal bug
+- Smart assertions with 10 patterns (100% accuracy)
+- Type-specific edge cases (2-3x more tests per function)
 
-### 🔍 Code Quality
+[View Full Changelog →](https://github.com/j0KZ/mcp-agents/blob/main/CHANGELOG.md)
 
-**[Smart Reviewer](Smart-Reviewer)** - AI code review with auto-fixes
-```
-"Review my auth.js" | "Revisar mi auth.js"
-```
+## 💡 Use Cases
 
-**[Test Generator](Test-Generator)** - Comprehensive test suites
-```
-"Generate tests for calculatePrice" | "Generar pruebas para calculatePrice"
-```
+### For Individual Developers
+- Generate comprehensive test suites automatically
+- Get instant code reviews with actionable feedback
+- Refactor legacy code with confidence
+- Create API documentation effortlessly
 
-**[Refactor Assistant](Refactor-Assistant)** - Code transformations
-```
-"Simplify these conditionals" | "Simplificar estos condicionales"
-```
+### For Teams
+- Standardize code quality across projects
+- Automate security scanning in CI/CD
+- Generate consistent API designs
+- Maintain up-to-date documentation
 
-### 🏗️ Architecture & Design
+### For Enterprises
+- Enforce security policies automatically
+- Analyze complex architectures
+- Generate database migrations safely
+- Chain workflows for complex operations
 
-**[Architecture Analyzer](Architecture-Analyzer)** - Dependency analysis
-```
-"Find circular dependencies" | "Encontrar dependencias circulares"
-```
+## 🤝 Community
 
-**[API Designer](API-Designer)** - REST/GraphQL design
-```
-"Design API for users" | "Diseñar API para usuarios"
-```
+- [GitHub Issues](https://github.com/j0KZ/mcp-agents/issues) - Report bugs or request features
+- [Discussions](https://github.com/j0KZ/mcp-agents/discussions) - Ask questions and share ideas
+- [Contributing Guide](https://github.com/j0KZ/mcp-agents/blob/main/CONTRIBUTING.md) - Help improve the toolkit
 
-**[DB Schema Designer](DB-Schema-Designer)** - Database design
-```
-"Create schema for blog" | "Crear schema para blog"
-```
+## 📄 License
 
-### 🛡️ Security & Docs
-
-**[Security Scanner](Security-Scanner)** - Vulnerability detection
-```
-"Scan for vulnerabilities" | "Escanear vulnerabilidades"
-```
-
-**[Doc Generator](Doc-Generator)** - Documentation automation
-```
-"Generate README" | "Generar README"
-```
-
-**[Orchestrator](Orchestrator)** - Workflow automation
-```
-"Review, test, and document auth.js" | "Revisar, probar y documentar auth.js"
-```
-
----
-
-## 📚 Learn More
-
-### Essentials
-- **[Quick Start](Quick-Start)** - 5-minute setup guide
-- **[Installation](Installation)** - Detailed installation steps
-- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
-
-### Advanced
-<details>
-<summary>Click to expand advanced resources</summary>
-
-- [Contributing](Contributing) - How to contribute
-- [Architecture](https://github.com/j0KZ/mcp-agents/blob/main/CLAUDE.md) - System design
-- [Changelog](https://github.com/j0KZ/mcp-agents/blob/main/CHANGELOG.md) - Release history
-- [Security Policy](https://github.com/j0KZ/mcp-agents/blob/main/SECURITY.md) - Vulnerability reporting
-- [License](https://github.com/j0KZ/mcp-agents/blob/main/LICENSE) - MIT License
-
-</details>
+This project is licensed under the MIT License. See [LICENSE](https://github.com/j0KZ/mcp-agents/blob/main/LICENSE) for details.
 
 ---
 
-## 🔗 Quick Links
-
-- **[GitHub Repository](https://github.com/j0KZ/mcp-agents)** - Source code
-- **[npm Organization](https://www.npmjs.com/org/j0kz)** - Published packages
-- **[Issue Tracker](https://github.com/j0KZ/mcp-agents/issues)** - Report bugs
-- **[Discussions](https://github.com/j0KZ/mcp-agents/discussions)** - Ask questions
-- **[Contributing](Contributing)** - How to contribute
-
----
-
-**Made with ❤️ for the AI developer community** | MIT License
+**Need help?** Check our [Getting Started](Getting-Started) guide or browse the [FAQ](FAQ).
